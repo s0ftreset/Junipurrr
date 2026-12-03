@@ -57,6 +57,7 @@ Add a file to `assets/` through GitHub, then enter its path (for example `assets
 All published text and collection entries live in `content.js`:
 
 - `profileUrl`: your DJAI creator link.
+- `fictionLabUrl`: your optional FictionLab creator link, shown beside your DJAI profile and in the footer. Edit it in Creator desk → The study; leave it empty to hide it.
 - `discord`: the handle copied by the Discord button.
 - `about`: the introduction.
 - `home`: the handwritten note, featured story ID and note, Cricket messages, and `spotifyTitle`, `spotifyNote`, and `spotifyUrl`. Paste a full `https://open.spotify.com/playlist/…` link; share parameters are removed when saving a browser draft.

@@ -43,6 +43,7 @@
  function animeStories(content){return publicContent(content).worlds.filter(s=>s.shelf==='anime')}
  function valid(v){
   if(!v||!text(v.about)||!text(v.discord,100)||!safeUrl(v.profileUrl))return false;
+  if(!optional(v,'fictionLabUrl',2000)||v.fictionLabUrl&&!safeUrl(v.fictionLabUrl))return false;
   for(const key of ['worlds','notes','collections','graveyard','gallery']){
    if(v[key]===undefined&&['collections','graveyard','gallery'].includes(key))continue;
    const ids=new Set();if(!rows(v[key],o=>{if(!o||!text(o.id,100)||!o.id||!text(o.title,100)||!o.title.trim()||ids.has(o.id))return false;if(o.shelf!==undefined&&!['','anime'].includes(o.shelf))return false;if(o.adult!==undefined&&typeof o.adult!=='boolean')return false;ids.add(o.id);return true},key==='gallery'?Infinity:200))return false;
