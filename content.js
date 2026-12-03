@@ -1336,14 +1336,16 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "His Mother's Perfect Bride",
       "coverNote": "Original story",
       "url": "https://dreamjourneyai.com/app/creation/7ac135ce-be7b-44d9-a492-4c77605005e8",
-      "image": "",
+      "image": "assets/his-mothers-perfect-bride.webp",
       "worldId": "",
       "playerRole": "",
       "complications": [],
       "cast": [],
       "starts": [],
       "lore": [],
-      "moods": {}
+      "moods": {},
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1"
     },
     {
       "id": "a-beautiful-betrayal",
@@ -1357,14 +1359,16 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "A Beautiful Betrayal",
       "coverNote": "Original story",
       "url": "https://dreamjourneyai.com/app/creation/de8040ac-30a5-49e9-8f51-a7cf259ffe2f",
-      "image": "",
+      "image": "assets/a-beautiful-betrayal.webp",
       "worldId": "",
       "playerRole": "",
       "complications": [],
       "cast": [],
       "starts": [],
       "lore": [],
-      "moods": {}
+      "moods": {},
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1"
     },
     {
       "id": "jimin-kang",
@@ -1378,14 +1382,16 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "Jimin Kang",
       "coverNote": "Jimin Kang · Underground King",
       "url": "https://dreamjourneyai.com/app/creation/d25cd384-8b74-4269-946b-574e30906fea",
-      "image": "",
+      "image": "assets/jimin-kang.webp",
       "worldId": "",
       "playerRole": "",
       "complications": [],
       "cast": [],
       "starts": [],
       "lore": [],
-      "moods": {}
+      "moods": {},
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1"
     },
     {
       "id": "norrskeld-twin-moon-bond",
@@ -1401,14 +1407,16 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "NORRSKELD",
       "coverNote": "NORRSKELD · Twin Moon Bond",
       "url": "https://dreamjourneyai.com/app/creation/f5537cff-dd2b-4a9e-9bd1-d93ee09d788a",
-      "image": "",
+      "image": "assets/norrskeld-twin-moon-bond.webp",
       "worldId": "",
       "playerRole": "",
       "complications": [],
       "cast": [],
       "starts": [],
       "lore": [],
-      "moods": {}
+      "moods": {},
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1"
     },
     {
       "id": "of-brine-and-blood",
@@ -1424,14 +1432,16 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "Of Brine and Blood",
       "coverNote": "Merfolk · Fantasy",
       "url": "https://dreamjourneyai.com/app/creation/9b39ece3-ef09-448e-8025-2eeee91bced9",
-      "image": "",
+      "image": "assets/of-brine-and-blood.webp",
       "worldId": "",
       "playerRole": "",
       "complications": [],
       "cast": [],
       "starts": [],
       "lore": [],
-      "moods": {}
+      "moods": {},
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1"
     },
     {
       "id": "delete-our-messages",
@@ -1445,14 +1455,16 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "Delete Our Messages",
       "coverNote": "Petro Romanenko · Brooklyn",
       "url": "https://dreamjourneyai.com/app/creation/5d63324b-c27d-45e8-b8b3-88f843c4e90b",
-      "image": "",
+      "image": "assets/delete-our-messages.webp",
       "worldId": "",
       "playerRole": "",
       "complications": [],
       "cast": [],
       "starts": [],
       "lore": [],
-      "moods": {}
+      "moods": {},
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1"
     },
     {
       "id": "dont-tell-your-brother",
@@ -1466,14 +1478,16 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "Don't Tell Your Brother",
       "coverNote": "Petro Romanenko · Alternate story",
       "url": "https://dreamjourneyai.com/app/creation/5bff3a77-89d0-49ed-8523-b1bf578516fe",
-      "image": "",
+      "image": "assets/dont-tell-your-brother.webp",
       "worldId": "",
       "playerRole": "",
       "complications": [],
       "cast": [],
       "starts": [],
       "lore": [],
-      "moods": {}
+      "moods": {},
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1"
     },
     {
       "id": "a-marriage-most-unholy",
@@ -1489,18 +1503,20 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "A Marriage Most Unholy",
       "coverNote": "Sahrazeth Nephareth · Kharessai",
       "url": "https://dreamjourneyai.com/app/creation/bb300cff-dd09-4098-801f-f517c5589921",
-      "image": "",
+      "image": "assets/a-marriage-most-unholy.webp",
       "worldId": "",
       "playerRole": "",
       "complications": [],
       "cast": [],
       "starts": [],
       "lore": [],
-      "moods": {}
+      "moods": {},
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1"
     },
     {
       "id": "ser-luthor-tyrell",
-      "title": "Ser Luthor Tyrell | The Gilded Rose",
+      "title": "Ser Luthor Tyrell | The Gilded Thorn",
       "subtitle": "House Tyrell · Westeros AU",
       "kind": "character",
       "category": "fandom",
@@ -1512,14 +1528,16 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "Ser Luthor Tyrell",
       "coverNote": "House Tyrell · Westeros AU",
       "url": "https://dreamjourneyai.com/app/creation/2ad2525e-b22d-41e3-86de-e08ef0d9e8f4",
-      "image": "",
+      "image": "assets/ser-luthor-tyrell.webp",
       "worldId": "",
       "playerRole": "",
       "complications": [],
       "cast": [],
       "starts": [],
       "lore": [],
-      "moods": {}
+      "moods": {},
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1"
     }
   ],
   "notes": [
