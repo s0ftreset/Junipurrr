@@ -128,3 +128,8 @@
 .adult-empty {grid-column:1/-1;padding:38px;border:1px solid var(--line);color:var(--muted)}
 .adult-view>.text-link:last-child {margin-top:24px}
 @media(min-width:1141px){.site-header nav{gap:23px}}
+
+/* Creator support */
+.support-bar{display:flex;align-items:center;justify-content:center;padding:6px 6%;border-bottom:1px solid var(--line);background:var(--bg)}
+.support-kofi{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%}
+.support-kofi img{display:block;width:auto;height:36px;max-width:100%}
