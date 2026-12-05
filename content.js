@@ -1546,7 +1546,7 @@ window.JUNIPURRR_CONTENT = {
       "title": "Love Island: Wizarding World — Season Two (Marauders Edition)",
       "subtitle": "Wizarding World AU · The villa is reopening",
       "description": "The Marauders are checking in. Rita has returned with commentary, Minerva is hosting, and apparently one season of televised terrible decisions was not enough.",
-      "status": "In progress",
+      "status": "Finished",
       "image": "",
       "storyId": "",
       "url": ""
@@ -1556,7 +1556,7 @@ window.JUNIPURRR_CONTENT = {
       "title": "Addams Family Scenario",
       "subtitle": "An Unfortunate Invitation",
       "description": "An invitation to the Addams estate. A perfectly ordinary visit, according to absolutely nobody outside this family. A blended AU with the core household and plenty of room for things to get strange.",
-      "status": "In progress",
+      "status": "Finished",
       "image": "",
       "storyId": "",
       "url": ""
@@ -1566,7 +1566,7 @@ window.JUNIPURRR_CONTENT = {
       "title": "More Vikings >:3",
       "subtitle": "An idea unfortunately occurred",
       "description": "Apparently one northern problem was not enough. More Vikings are rattling around in my brain. Details pending. Judgment already questionable.",
-      "status": "Draft",
+      "status": "Finished",
       "image": "",
       "storyId": "",
       "url": ""
@@ -1606,7 +1606,7 @@ window.JUNIPURRR_CONTENT = {
       "title": "A little corner of my own",
       "subtitle": "Website notes",
       "description": "Dragon shifter???\nmore omegaverse, yes no? maybe.\nWAR PRINCE BUT LADY \nfor the love of god elyndor does not need two more areas to explore. unlesss.",
-      "status": "In progress",
+      "status": "Finished",
       "image": "",
       "storyId": ""
     }
