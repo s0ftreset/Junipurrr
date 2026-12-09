@@ -1542,73 +1542,14 @@ window.JUNIPURRR_CONTENT = {
   ],
   "notes": [
     {
-      "id": "wip-love-island-season-two",
-      "title": "Love Island: Wizarding World — Season Two (Marauders Edition)",
-      "subtitle": "Wizarding World AU · The villa is reopening",
-      "description": "The Marauders are checking in. Rita has returned with commentary, Minerva is hosting, and apparently one season of televised terrible decisions was not enough.",
-      "status": "Finished",
+      "id": "wip-hemlock-ridge",
+      "title": "Hemlock Ridge",
+      "subtitle": "Dead End Social Club · Small-town drama",
+      "description": "apparently i needed an entire town for this particular set of problems. Hemlock Ridge is on the desk: messy histories, complicated people, and the Dead End Social Club. i'm sure everyone will handle things normally.",
+      "status": "In progress",
       "image": "",
       "storyId": "",
       "url": ""
-    },
-    {
-      "id": "wip-addams-family",
-      "title": "Addams Family Scenario",
-      "subtitle": "An Unfortunate Invitation",
-      "description": "An invitation to the Addams estate. A perfectly ordinary visit, according to absolutely nobody outside this family. A blended AU with the core household and plenty of room for things to get strange.",
-      "status": "Finished",
-      "image": "",
-      "storyId": "",
-      "url": ""
-    },
-    {
-      "id": "wip-more-vikings",
-      "title": "More Vikings >:3",
-      "subtitle": "An idea unfortunately occurred",
-      "description": "Apparently one northern problem was not enough. More Vikings are rattling around in my brain. Details pending. Judgment already questionable.",
-      "status": "Finished",
-      "image": "",
-      "storyId": "",
-      "url": ""
-    },
-    {
-      "id": "wip-hazelbrook",
-      "title": "Beneath the Bloom",
-      "subtitle": "Hazelbrook · Folk horror · Farming & romance",
-      "description": "Hazelbrook has escaped the drafts. Thistlebrook Farm, six potential bad decisions, and a murder mystery are now waiting for you on DJAI. Please enjoy your fresh start responsibly. Or at least keep an eye on the woods.",
-      "status": "Finished",
-      "image": "",
-      "storyId": "beneath-the-bloom",
-      "url": ""
-    },
-    {
-      "id": "wip-aevrys-vaesqir",
-      "title": "Aevrys Vaesqir | The Opal Lord",
-      "subtitle": "The Dragon Crown · House Vaesqir",
-      "description": "Now available on DJAI. The 263-year-old head of House Vaesqir, Warden of the Western Littoral, and the older twin. By nine minutes. Coastal politics, opal wings, and an entire coastline’s worth of responsibilities.",
-      "status": "Finished",
-      "image": "",
-      "storyId": "aevrys-vaesqir",
-      "url": ""
-    },
-    {
-      "id": "wip-nytheris-vaesqir",
-      "title": "Nytheris Vaesqir | The Black Opal",
-      "subtitle": "The Dragon Crown · House Vaesqir",
-      "description": "Now available on DJAI. Commander of the Coastal Wyvern Flights, Aevrys’s fraternal twin, and the other half of the Vaesqir brothers. At 263, he balances his own responsibilities with the guardianship of their six-year-old sister, Irielle, shared with Aevrys.",
-      "status": "Finished",
-      "image": "",
-      "storyId": "nytheris-vaesqir",
-      "url": ""
-    },
-    {
-      "id": "little-corner",
-      "title": "A little corner of my own",
-      "subtitle": "Website notes",
-      "description": "Dragon shifter???\nmore omegaverse, yes no? maybe.\nWAR PRINCE BUT LADY \nfor the love of god elyndor does not need two more areas to explore. unlesss.",
-      "status": "Finished",
-      "image": "",
-      "storyId": ""
     }
   ],
   "schemaVersion": 2,
