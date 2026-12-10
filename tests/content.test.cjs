@@ -1,5 +1,21 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const C=require('../core.js');const ctx={window:{}};vm.runInNewContext(fs.readFileSync('content.js','utf8'),ctx);const content=JSON.parse(JSON.stringify(ctx.window.JUNIPURRR_CONTENT));
+test('comfort recommendations retain creator credits through backups without entering Juni’s catalog',()=>{
+ const old=C.clone(content);delete old.comfort;assert.deepEqual(C.normalize(old).comfort,[]);
+ const draft=C.clone(content);draft.comfort=[{id:'test-favorite',title:'A favorite',creator:'Another creator',url:'https://example.com/bot',creatorUrl:'https://example.com/creator',note:'A personal recommendation.',image:''}];
+ const restored=C.normalize(JSON.parse(JSON.stringify(draft)));
+ assert.deepEqual(restored.comfort,draft.comfort);
+ assert.deepEqual(C.mainStories(restored),C.mainStories(content));
+ assert.deepEqual(C.publicContent(restored).comfort,draft.comfort);
+ restored.comfort[0].adult=true;assert.deepEqual(C.publicContent(restored).comfort,[]);
+});
+test('comfort imports require creator credit and a safe bot link',()=>{
+ const pick={id:'test-favorite',title:'A favorite',creator:'Another creator',url:'https://example.com/bot'};
+ for(const change of [{creator:''},{creator:' '},{url:''},{url:'javascript:alert(1)'},{creatorUrl:'javascript:alert(1)'},{image:'data:text/html,test'},{note:7}]){
+  const draft=C.clone(content);draft.comfort=[{...pick,...change}];assert.equal(C.valid(draft),false,JSON.stringify(change));
+ }
+ const duplicate=C.clone(content);duplicate.comfort=[pick,pick];assert.equal(C.valid(duplicate),false);
+});
 test('published data validates and all world/story references resolve',()=>{assert.ok(C.valid(content));for(const s of content.worlds){if(s.worldId)assert.ok(content.collections.some(w=>w.id===s.worldId));}assert.ok(content.worlds.some(s=>s.id===content.home.featuredId));});
 test('local artwork exists, including nested portraits and project previews',()=>{const check=x=>{if(x?.image?.startsWith('assets/'))assert.ok(fs.existsSync(x.image),x.image)};for(const list of [content.worlds,content.collections,content.notes])for(const row of list){check(row);(row.cast||[]).forEach(check)}});
 test('v1 backups preserve original data and gain optional fields without inventing lore',()=>{const old={profileUrl:content.profileUrl,discord:'Juni',about:'About',worlds:[{id:'old',title:'Old',description:'Original text',category:'original',tags:[],url:'https://example.com/a'}],notes:[]};const v=C.normalize(old);assert.equal(v.worlds[0].description,'Original text');assert.deepEqual(v.worlds[0].cast,[]);assert.deepEqual(v.collections,[]);assert.equal(v.worlds[0].url,old.worlds[0].url);assert.equal(old.schemaVersion,undefined)});

@@ -125,3 +125,9 @@ The navigation's **18+** link opens `#adult`. Visitors confirm they are 18 or ol
 In **Creator desk → Stories**, check **18+ section (requires age confirmation)** and publish the content export. An **18+ world** marks all its linked stories as adult too. Adult entries are omitted from public search, favorites, recommendations, world lists, request choices, and gallery browsing. Direct story, world, and linked album addresses require the same age confirmation. Published files and artwork remain publicly accessible on GitHub Pages.
 
 No existing bots have been reclassified. The new shelf starts empty until Juni selects its entries.
+
+### Comfort corner
+
+The homepage’s `#comfort` section features other creators’ bots separately from Juni’s own catalog. Add favorites in **Creator desk → Comfort corner**: a bot title, creator name, and original HTTPS bot link are required. A creator profile link, personal note, and cover artwork are optional. Creator names remain visible even without a profile link. Save the browser draft, then export and publish `content.js` as usual. Older backups gain an empty `comfort` list automatically.
+
+Juni supplies every recommendation and personal note. The first three picks are Euphoria by Stormblessed, Vaelric by HouseOfNyx, and Nerith Tristam by AmandaDigsOk. An empty-state note appears if the list is cleared.

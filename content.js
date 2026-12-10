@@ -3,6 +3,35 @@ window.JUNIPURRR_CONTENT = {
   "profileUrl": "https://dreamjourneyai.com/profile/junipurrr",
   "discord": "Junipurrr",
   "about": "I make character bots, original worlds, and fandom AUs for stories you can settle into. Expect complicated people, lived-in settings, slow burns, and a frankly unreasonable amount of lore. This is where I keep my worlds together—and leave a few notes about what comes next.",
+  "comfort": [
+    {
+      "id": "euphoria-stormblessed",
+      "title": "Euphoria",
+      "creator": "Stormblessed",
+      "creatorUrl": "https://dreamjourneyai.com/profile/Stormblessed",
+      "url": "https://dreamjourneyai.com/app/creation/d467a665-dd3e-4913-929a-126722d6b0af",
+      "note": "Specifically Fezco — he will always be a comfort on my bad days.",
+      "image": ""
+    },
+    {
+      "id": "vaelric-houseofnyx",
+      "title": "Vaelric",
+      "creator": "HouseOfNyx",
+      "creatorUrl": "https://dreamjourneyai.com/profile/houseofnyx",
+      "url": "https://dreamjourneyai.com/app/creation/45ace81b-77dd-43fa-86d1-912680977c26",
+      "note": "the man who has made me ugly sob more than i care to admit but i love him down.",
+      "image": ""
+    },
+    {
+      "id": "nerith-tristam-amandadigsok",
+      "title": "Nerith Tristam",
+      "creator": "AmandaDigsOk",
+      "creatorUrl": "https://dreamjourneyai.com/profile/AmandaDigsOk",
+      "url": "https://dreamjourneyai.com/app/creation/f5688977-2b35-4592-8547-69df344fc5f3",
+      "note": "because sometimes you need a man who will burn it all down for you.",
+      "image": ""
+    }
+  ],
   "gallery": [
     {
       "id": "rhydan-dunmere-portrait",

@@ -133,3 +133,31 @@
 .support-bar{display:flex;align-items:center;justify-content:center;padding:6px 6%;border-bottom:1px solid var(--line);background:var(--bg)}
 .support-kofi{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%}
 .support-kofi img{display:block;width:auto;height:36px;max-width:100%}
+
+/* Juni's recommendations, always credited to their original creators. */
+.comfort-section{padding-block:64px 72px}
+.comfort-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:32px}
+.comfort-heading .eyebrow{color:var(--pink);font-size:12px;letter-spacing:.15em}
+.comfort-heading h2{font-size:clamp(40px,5vw,58px)}
+.comfort-intro{max-width:510px;margin:0;font:22px/1.5 var(--serif);color:var(--paper)}
+.comfort-credit{margin:24px 0;font-size:14px;color:var(--muted);max-width:700px}
+.comfort-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.comfort-empty{grid-column:1/-1;position:relative;overflow:hidden;display:grid;justify-items:center;padding:46px 24px;text-align:center;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 100%,#49303f70,transparent 70%),var(--panel)}
+.comfort-heart{color:var(--pink);font:42px/1 var(--serif)}
+.comfort-empty h3{font:italic 34px/1.3 var(--serif);color:var(--paper);margin:12px 0 8px}
+.comfort-empty p{font-size:16px;margin:0;color:var(--muted)}
+.comfort-signature{margin-top:24px;font:italic 20px/1.4 var(--serif);color:var(--pink)}
+.comfort-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--panel)}
+.comfort-art{display:block;width:100%;max-height:380px;object-fit:contain;background:#100b0e}
+.comfort-copy{display:flex;flex-direction:column;flex:1;padding:28px;min-width:0;overflow-wrap:anywhere}
+.comfort-copy h3{font:32px/1.2 var(--serif);margin:0;color:var(--paper)}
+.comfort-byline{font-size:16px;color:var(--pink);margin:10px 0 0}
+.comfort-creator{text-decoration:underline;text-underline-offset:4px}
+.comfort-note{margin:24px 0;border-left:2px solid var(--line);padding-left:18px}
+.comfort-note>span{font:italic 18px/1.4 var(--serif);color:var(--pink)}
+.comfort-note p{font-size:16px;line-height:1.7;white-space:pre-line;margin:8px 0 0}
+.comfort-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:auto;padding-top:24px}
+.comfort-links .button,.comfort-links .text-link{font-size:14px}
+@media(min-width:741px){.site-header{height:auto;min-height:93px;padding-block:14px}.site-header nav{flex-wrap:wrap;justify-content:flex-end;gap:10px 20px}}
+@media(min-width:741px) and (max-width:1100px){.comfort-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.comfort-section{padding-block:44px}.comfort-heading,.comfort-grid{grid-template-columns:1fr}.comfort-heading{gap:16px}.comfort-copy{padding:22px}.comfort-empty{padding:36px 20px}}
