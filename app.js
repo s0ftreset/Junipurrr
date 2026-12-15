@@ -38,7 +38,19 @@
   if(item.websiteDescription)copy.append(el('p','',item.websiteDescription));
   box.append(copy,link('Visit the companion website ↗',C.safeUrl(item.websiteUrl),'button',true));return box;
  }
- function card(s){const article=el('article','world-card');const a=link('',storyLink(s),'world-open');a.setAttribute('aria-label',`Explore ${s.title}`);a.append(cover(s));const info=el('div','world-info');const badge=popularity(s,true);if(badge)info.append(badge);const top=el('div','world-heading');top.append(el('h3','',s.title),el('span','','→'));info.append(el('span','entry-kind',kindName(s)),top,el('p','world-subtitle',s.subtitle),el('p','card-hook',s.description));const t=el('div','world-tags');s.tags.slice(0,3).forEach(x=>t.append(el('span','',x)));info.append(t);a.append(info);const b=button(saved.includes(s.id)?'♥':'♡','card-save',()=>save(s.id));b.setAttribute('aria-label',`${saved.includes(s.id)?'Unsave':'Save'} ${s.title}`);b.setAttribute('aria-pressed',String(saved.includes(s.id)));article.append(a,b);return article}
+ // Grid covers share one window. Individual story pages keep the original poster layout.
+ function framedCover(item,guest=false){
+  const frame=el('div','bot-frame');
+  frame.setAttribute('aria-hidden','true');
+  const fallback=()=>frame.replaceChildren(cover({...item,image:''}));
+  if(C.safeUrl(item.image,true)){
+   const art=img(item.image,'','bot-art');
+   art.addEventListener('error',guest?()=>frame.remove():fallback,{once:true});
+   frame.append(art);
+  }else fallback();
+  return frame;
+ }
+ function card(s){const article=el('article','world-card');const a=link('',storyLink(s),'world-open');a.setAttribute('aria-label',`Explore ${s.title}`);a.append(framedCover(s));const info=el('div','world-info');const badge=popularity(s,true);if(badge)info.append(badge);const top=el('div','world-heading');top.append(el('h3','',s.title),el('span','','→'));info.append(el('span','entry-kind',kindName(s)),top,el('p','world-subtitle',s.subtitle),el('p','card-hook',s.description));const t=el('div','world-tags');s.tags.slice(0,3).forEach(x=>t.append(el('span','',x)));info.append(t);a.append(info);const b=button(saved.includes(s.id)?'♥':'♡','card-save',()=>save(s.id));b.setAttribute('aria-label',`${saved.includes(s.id)?'Unsave':'Save'} ${s.title}`);b.setAttribute('aria-pressed',String(saved.includes(s.id)));article.append(a,b);return article}
  function renderStories(){const list=C.mainStories(content).filter(s=>C.matches(s,{query:$('#collection-search').value,kind,category,saved:savedOnly?saved:null}));$('#world-grid').replaceChildren(...list.map(card));$('#result-count').textContent=`${list.length} ${list.length===1?'story':'stories'} ${savedOnly?'on your saved shelf':'to get attached to'}`;$('#empty-state').hidden=!!list.length;$('#empty-message').textContent=savedOnly?'No saved stories match. Tap a heart on a story to keep it on your shelf.':'Nothing. Try another word or clear your filters.';$('#saved-filter').textContent=`♡ Saved${C.mainStories(content).filter(s=>saved.includes(s.id)).length?' · '+C.mainStories(content).filter(s=>saved.includes(s.id)).length:''}`}
  function renderFeatured(){const s=C.mainStories(content).find(s=>s.id===content.home.featuredId);$('#featured').hidden=!s;if(!s)return;const a=link('',storyLink(s),'featured-art');a.append(cover(s));a.setAttribute('aria-label',`Explore featured story ${s.title}`);const n=el('div','featured-copy');const badge=popularity(s);if(badge)n.append(badge);n.append(el('p','eyebrow',kindName(s)+' · '+s.subtitle),el('h2','',s.title),el('p','',s.description));if(content.home.featuredNote)n.append(el('p','handwritten',content.home.featuredNote));n.append(link('Open this story →',storyLink(s),'button button-pink'));$('#featured-story').replaceChildren(a,n)}
  function renderCollections(){const cards=publicContent().collections.filter(w=>C.onMain(w)&&(w.id==='anime'||publicContent().worlds.some(s=>s.worldId===w.id))).map(w=>{const n=link('',worldLink(w),'collection-door theme-'+w.theme);n.append(cover(w),el('h3','',w.title),el('p','',w.subtitle));const count=(w.id==='anime'?C.animeStories(content):publicContent().worlds.filter(s=>s.worldId===w.id)).length;n.append(el('span','door-count',`${count} ${count===1?'story':'stories'} · ${w.id==='anime'?'Open folder':'Enter this world'} →`));return n});$('#collection-grid').replaceChildren(...cards);if(!cards.length)$('#collection-grid').append(el('p','','New worlds are taking shape at the desk.'))}
@@ -55,7 +67,7 @@
   }
   picks.forEach(pick=>{
    const card=el('article','comfort-card');
-   if(pick.image){const art=img(pick.image,'Cover for '+pick.title,'comfort-art');art.addEventListener('error',()=>{art.hidden=true},{once:true});card.append(art)}
+   if(pick.image)card.append(framedCover(pick,true));
    const copy=el('div','comfort-copy');copy.append(el('h3','',pick.title));
    const credit=el('p','comfort-byline');credit.append('by ');
    credit.append(pick.creatorUrl?link(pick.creator,C.safeUrl(pick.creatorUrl),'comfort-creator',true):el('span','',pick.creator));copy.append(credit);

@@ -42,7 +42,7 @@
 .theme-dragon .world-entrance:after{content:'THE COVENANT OF FOUR WINGS';border-style:double;border-width:3px;font-family:var(--serif);font-size:13px;letter-spacing:2px}
 .theme-dragon .world-landscape{height:300px;background-position:center}
 .theme-dragon .world-entrance+.story-body .world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.theme-dragon .world-entrance+.story-body .world-cover{height:clamp(240px,28vw,330px)}
+
 @media(max-width:440px){.theme-dragon .world-entrance+.story-body .world-grid{grid-template-columns:1fr}}
 @media(max-width:740px){.theme-dragon .world-landscape{height:210px}.theme-dragon .world-entrance:after{font-size:11px;letter-spacing:1px}}
 @media(max-width:740px){.hero-bottom>span:last-child{display:none}}
@@ -148,7 +148,6 @@
 .comfort-empty p{font-size:16px;margin:0;color:var(--muted)}
 .comfort-signature{margin-top:24px;font:italic 20px/1.4 var(--serif);color:var(--pink)}
 .comfort-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--panel)}
-.comfort-art{display:block;width:100%;max-height:380px;object-fit:contain;background:#100b0e}
 .comfort-copy{display:flex;flex-direction:column;flex:1;padding:28px;min-width:0;overflow-wrap:anywhere}
 .comfort-copy h3{font:32px/1.2 var(--serif);margin:0;color:var(--paper)}
 .comfort-byline{font-size:16px;color:var(--pink);margin:10px 0 0}
@@ -161,3 +160,42 @@
 @media(min-width:741px){.site-header{height:auto;min-height:93px;padding-block:14px}.site-header nav{flex-wrap:wrap;justify-content:flex-end;gap:10px 20px}}
 @media(min-width:741px) and (max-width:1100px){.comfort-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:740px){.comfort-section{padding-block:44px}.comfort-heading,.comfort-grid{grid-template-columns:1fr}.comfort-heading{gap:16px}.comfort-copy{padding:22px}.comfort-empty{padding:36px 20px}}
+
+/* A square, rose-trimmed mat keeps the full lettering on every bot cover. */
+.bot-frame {
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  flex:none;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%,#55304255,transparent 72%),
+    repeating-linear-gradient(45deg,#d9a2b10b 0 1px,transparent 1px 12px),
+    repeating-linear-gradient(-45deg,#d9a2b10b 0 1px,transparent 1px 12px),
+    #20131c;
+}
+.bot-frame::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:url("assets/rose-moon-frame.svg") center / 100% 100% no-repeat;
+  transition:filter .2s;
+}
+.world-open:is(:hover,:focus-visible) .bot-frame::after {filter:brightness(1.25)}
+.bot-frame>.bot-art,.world-card .bot-frame>.world-cover {
+  position:absolute;
+  inset:5%;
+  width:90%;
+  height:90%;
+  object-fit:contain;
+  border:0;
+}
+.bot-frame>.world-cover {padding:8%;overflow-wrap:anywhere}
+.bot-frame .cover-title {font-size:clamp(1.35rem,2.3vw,2.25rem);letter-spacing:0}
+.bot-frame .cover-note {font-size:.875rem}
+/* Percentage margins use the card width, matching the square above the byline. */
+.world-card .card-save {top:0;margin-top:calc(100% + 6px);right:10px}
+.world-card .entry-kind {min-height:20px;padding-right:40px;font-size:.6875rem}
+.world-card .story-popularity.is-compact {margin-right:36px}
