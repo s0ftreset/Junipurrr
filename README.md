@@ -83,8 +83,8 @@ With Node.js available, run `node --test tests/content.test.cjs` for content, re
 - `app.js` — routing, collection browsing, recommendations, Cricket, and browser-only editor.
 - `core.js` — shared content validation, backup migration, filtering, and matching rules.
 - `content.js` — published content.
-- `assets/hero.webp` — original generated banner based on the supplied avatar, with an orange tabby.
-- `assets/juni-portrait.webp` — optimized creator-supplied portrait.
+- `assets/hero.webp` — moonlit library banner with Juni, her pink axe and Cricket the orange tabby.
+- `assets/juni-portrait.webp` — Juni’s supplied portrait in her lace veil with the pink axe.
 - `assets/favicon.svg` — small crescent icon.
 - `assets/cricket.svg` — sleeping orange tabby illustration.
 - `tests/content.test.cjs` — dependency-free content and behavior checks.
