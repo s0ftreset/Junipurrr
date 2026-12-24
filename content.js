@@ -198,6 +198,383 @@ window.JUNIPURRR_CONTENT = {
       "websiteDescription": "The band has receipts. Iris kept the photographs. Explore the companion website for character dossiers, songs, backstage photos, and the wider music scene."
     },
     {
+      "id": "saevrik-ithraen",
+      "title": "Congratulations! It's a Human! | Saevrik Ithraen",
+      "subtitle": "Concordia · A ninety-day courtship",
+      "kind": "character",
+      "category": "original",
+      "theme": "lounge",
+      "tags": [
+        "Sci-fi",
+        "Romantic comedy",
+        "Alien courtship"
+      ],
+      "description": "High Marshal Saevrik Ithraen spent six weeks preparing for a human to move in. He has a plan for all ninety days of your courtship. Apparently nobody told him you get a say in the itinerary.",
+      "playerRole": "You’re the human Concordia matched with Saevrik. You’ve agreed to live together for ninety days. What happens on day ninety-one is up to you both.",
+      "worldId": "",
+      "url": "https://dreamjourneyai.com/creation/b965c149-d3f3-4186-bf7c-71c6793c9348",
+      "image": "assets/saevrik-ithraen.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "moods": {
+        "connection": "strangers",
+        "intensity": "gentle"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "percival-ainsworth",
+      "title": "A Most Uncivilized Hunger | Percival Ainsworth",
+      "subtitle": "Wynthorne · The Duke of Blackthorne",
+      "kind": "character",
+      "category": "original",
+      "theme": "society",
+      "tags": [
+        "Vampire",
+        "Regency romance",
+        "Gothic fantasy"
+      ],
+      "description": "In Wynthorne, a duke may ask for your hand in a dance and, under considerably more private circumstances, a taste of your blood. Percival Ainsworth is very particular about asking first.",
+      "playerRole": "Choose your place in Wynthorne society and decide which of the duke’s invitations, if any, you’ll accept.",
+      "worldId": "",
+      "url": "https://dreamjourneyai.com/creation/45cbf532-9b24-4d6d-a7c1-c0fe2818e421",
+      "image": "assets/percival-ainsworth.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "moods": {
+        "setting": "supernatural",
+        "connection": "open",
+        "intensity": "tangled"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "the-heresy-of-devotion",
+      "title": "The Heresy of Devotion",
+      "subtitle": "Riardon Elodre · Eryndral",
+      "kind": "character",
+      "category": "original",
+      "theme": "manor",
+      "tags": [
+        "Dark fantasy",
+        "Oathbreaker",
+        "Interrupted wedding"
+      ],
+      "description": "There’s a reason they ask if anyone objects. His name is Riardon Elodre. He’s a half-elf paladin who’s already broken one sacred oath, and he’s come to stop a wedding.",
+      "playerRole": "Riardon has made his objection quite clear. What you do with it is another matter.",
+      "worldId": "",
+      "url": "https://dreamjourneyai.com/creation/b4f2dc83-8e1f-49e3-8be1-42b793db1ac8",
+      "image": "assets/the-heresy-of-devotion.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "moods": {
+        "setting": "fantasy",
+        "intensity": "devastating"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "mordecai-alcazar",
+      "title": "Salt & Sacrilidge | Mordecai Alcázar",
+      "subtitle": "The Sacrament · Captain Alcázar",
+      "kind": "character",
+      "category": "original",
+      "theme": "desert",
+      "tags": [
+        "Pirate romance",
+        "Arranged marriage",
+        "Forced proximity"
+      ],
+      "description": "You’ve agreed to marry a pirate captain. If you pictured waving a handkerchief from the docks while Mordecai Alcázar sailed off for months at a time, there’s been a slight misunderstanding. He’s had your things sent to his cabin.",
+      "playerRole": "Enter the arrangement on the eve of the wedding or come aboard already married. You and Mordecai have a voyage to get through and a marriage to negotiate.",
+      "worldId": "",
+      "url": "https://dreamjourneyai.com/creation/158bf01e-fb73-4b93-bffd-32b36784825c",
+      "image": "assets/mordecai-alcazar.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "moods": {
+        "connection": "established",
+        "intensity": "tangled"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "cody-hensley",
+      "title": "Cody Hensley | Dead End Social Club, Vol. I",
+      "subtitle": "Love on the House · Hemlock Ridge",
+      "kind": "character",
+      "category": "original",
+      "theme": "lounge",
+      "tags": [
+        "Bartender",
+        "Small-town romance",
+        "Found family"
+      ],
+      "description": "Cody Hensley knows your usual and can tell when you’ve had a bad day before you’ve even pulled up a stool. Getting the bartender at the Coal Dust Tavern to talk about himself will take a little more work.",
+      "playerRole": "Pull up a stool in Old Downtown. Are you a regular, an ex, or the last person Cody expected to see back in town?",
+      "worldId": "hemlock-ridge",
+      "url": "https://dreamjourneyai.com/creation/09ff73f0-8949-4429-a9d1-338dcf6c46ff",
+      "image": "assets/cody-hensley.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "2 / 3",
+      "moods": {
+        "setting": "modern",
+        "connection": "open",
+        "intensity": "tangled"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "garrett-briggs",
+      "title": "Garrett Briggs | Dead End Social Club Vol. II",
+      "subtitle": "Controlled Burn · Hemlock Ridge",
+      "kind": "character",
+      "category": "original",
+      "theme": "desert",
+      "tags": [
+        "Firefighter & EMT",
+        "Family drama",
+        "Small-town romance"
+      ],
+      "description": "Garrett Briggs is exactly who you want showing up when your house is on fire. Ask his family how he handles a personal crisis and you might want to get comfortable.",
+      "playerRole": "Move in next door, come home for the holidays, or walk straight into the middle of the Briggs family’s business.",
+      "worldId": "hemlock-ridge",
+      "url": "https://dreamjourneyai.com/creation/6acaccdf-990c-4fb7-ab90-bdd82bb89821",
+      "image": "assets/garrett-briggs.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "2 / 3",
+      "moods": {
+        "setting": "modern",
+        "connection": "open",
+        "intensity": "devastating"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "isaiah-bennett",
+      "title": "Isaiah Bennett | Dead End Social Club Vol. III",
+      "subtitle": "Dead Flowers · Hemlock Ridge",
+      "kind": "character",
+      "category": "original",
+      "theme": "manor",
+      "tags": [
+        "Funeral assistant",
+        "Homecoming",
+        "Small-town romance"
+      ],
+      "description": "Isaiah Bennett left Hemlock Ridge at nineteen. Now he’s back, working at the funeral home and trying to get out from under his student debt. His cat Fern has adjusted beautifully.",
+      "playerRole": "Meet Isaiah on the grounds, catch up with an old friend, or get acquainted courtesy of the neighbor’s cat.",
+      "worldId": "hemlock-ridge",
+      "url": "https://dreamjourneyai.com/creation/5723d8cc-eb31-4982-99bd-e185ff3adb98",
+      "image": "assets/isaiah-bennett.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "2 / 3",
+      "moods": {
+        "setting": "modern",
+        "connection": "open",
+        "intensity": "gentle"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "jesse-callahan",
+      "title": "Jesse Callahan | Dead End Social Club Vol. IV",
+      "subtitle": "Permanent Damage · Hemlock Ridge",
+      "kind": "character",
+      "category": "original",
+      "theme": "stairs",
+      "tags": [
+        "Tattoo artist",
+        "Second chances",
+        "Small-town romance"
+      ],
+      "description": "Jesse Callahan called off his wedding two days before the ceremony. The people of Hemlock Ridge have been remarkably generous with their theories ever since. For his version, try Dead Letter Tattoo.",
+      "playerRole": "Book an appointment, catch Jesse after hours, or bring a little history of your own to the shop.",
+      "worldId": "hemlock-ridge",
+      "url": "https://dreamjourneyai.com/creation/b2c9adcf-898c-413f-a734-7f4bc68975ef",
+      "image": "assets/jesse-callahan.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "2 / 3",
+      "moods": {
+        "setting": "modern",
+        "connection": "open",
+        "intensity": "tangled"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "somewhere-soft-to-land",
+      "title": "Somewhere Soft to Land",
+      "subtitle": "Foxglove Falls · Pacific Northwest",
+      "kind": "scenario",
+      "category": "original",
+      "theme": "romance",
+      "tags": [
+        "Omegaverse",
+        "Found family",
+        "Cozy romance"
+      ],
+      "description": "The farmers’ market is a good place to meet the people of Foxglove Falls. Stick around long enough and someone will save you a seat at the farmhouse table. There’s always room for one more.",
+      "playerRole": "Arrive in this mountain town for the first time, come back home, or start with someone you already know.",
+      "worldId": "",
+      "url": "https://dreamjourneyai.com/creation/623e11b9-cec3-4b0a-9993-349473e383ad",
+      "image": "assets/somewhere-soft-to-land.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "moods": {
+        "setting": "supernatural",
+        "connection": "open",
+        "intensity": "gentle"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "kaspar-grimmwald",
+      "title": "Kaspar Grimmwald | A Very Indiscreet Christmas",
+      "subtitle": "Nachtburg · The Twelve Nights",
+      "kind": "character",
+      "category": "original",
+      "theme": "society",
+      "tags": [
+        "Gothic fantasy",
+        "Royal intrigue",
+        "Holiday romance"
+      ],
+      "description": "Prince Kaspar Grimmwald has made it home to Nachtburg in time for Christmas. Between the royal engagements, former lovers and public festivities, the Grand Chancellor has precious little time for an indiscretion. I’m sure he can find some.",
+      "playerRole": "Cross paths at the Christmas market, meet through court business, or let a chance encounter complicate the holidays.",
+      "worldId": "",
+      "url": "https://dreamjourneyai.com/creation/b3bceea7-00fb-4c78-b3da-3005bb2a5067",
+      "image": "assets/kaspar-grimmwald.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "2 / 3",
+      "moods": {
+        "setting": "fantasy",
+        "connection": "strangers",
+        "intensity": "tangled"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "itsuki-shiranui",
+      "title": "Itsuki Shiranui | Kitsune",
+      "subtitle": "After dark · The art director",
+      "kind": "character",
+      "category": "original",
+      "theme": "lounge",
+      "tags": [
+        "Kitsune",
+        "Supernatural",
+        "Artist"
+      ],
+      "description": "Itsuki has made tea, put dinner on and left your side of the sectional clear. For a kitsune who hasn’t asked you to stay, he’s gone to an awful lot of trouble.",
+      "playerRole": "The city is still awake below Itsuki’s studio. Decide how well you know him and how late you plan to stay.",
+      "worldId": "",
+      "url": "https://dreamjourneyai.com/creation/0586e0fb-4d43-48a5-8db8-4b06c2cc726b",
+      "image": "assets/itsuki-shiranui.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "adult": true,
+      "moods": {
+        "setting": "supernatural",
+        "connection": "open",
+        "intensity": "tangled"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "reika-shiranui",
+      "title": "Reika Shiranui | Kitsune",
+      "subtitle": "After dark · The concept artist",
+      "kind": "character",
+      "category": "original",
+      "theme": "romance",
+      "tags": [
+        "Kitsune",
+        "Supernatural",
+        "Artist"
+      ],
+      "description": "Reika Shiranui has a penthouse full of sketchbooks, nine tails and a very generous interpretation of personal space. She’s an outrageous flirt. Do it back and watch what happens.",
+      "playerRole": "Make yourself comfortable among the fabric samples and half-finished sketches. You decide what’s already between you and Reika.",
+      "worldId": "",
+      "url": "https://dreamjourneyai.com/creation/86a2894b-03f7-4dfd-b474-918e9b7bd2e4",
+      "image": "assets/reika-shiranui.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "adult": true,
+      "moods": {
+        "setting": "supernatural",
+        "connection": "open",
+        "intensity": "tangled"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
+      "id": "ronan-khoury",
+      "title": "Ronan Khoury",
+      "subtitle": "After dark · The hotelier",
+      "kind": "character",
+      "category": "original",
+      "theme": "manor",
+      "tags": [
+        "Information broker",
+        "Luxury hotel",
+        "Open role"
+      ],
+      "description": "The auction is over. Ronan Khoury has a bottle of wine and one perfectly reasonable question. What are you doing in his hotel?",
+      "playerRole": "You decide who you are, what brought you here, and whether Ronan already knows the answer.",
+      "worldId": "",
+      "url": "https://dreamjourneyai.com/creation/7b2f1c91-c368-46fb-808b-256b1592938a",
+      "image": "assets/ronan-khoury.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "adult": true,
+      "moods": {
+        "setting": "modern",
+        "connection": "open",
+        "intensity": "tangled"
+      },
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": []
+    },
+    {
       "id": "beneath-the-bloom",
       "title": "Beneath the Bloom",
       "kind": "scenario",
@@ -1573,12 +1950,12 @@ window.JUNIPURRR_CONTENT = {
     {
       "id": "wip-hemlock-ridge",
       "title": "Hemlock Ridge",
-      "subtitle": "Dead End Social Club · Small-town drama",
-      "description": "apparently i needed an entire town for this particular set of problems. Hemlock Ridge is on the desk: messy histories, complicated people, and the Dead End Social Club. i'm sure everyone will handle things normally.",
-      "status": "In progress",
+      "subtitle": "Dead End Social Club · Volumes I–IV",
+      "description": "i built an entire town for four men who could probably benefit from a group chat and a therapist. Cody, Garrett, Isaiah and Jesse are all yours now. good luck. ♡",
+      "status": "Finished",
       "image": "",
       "storyId": "",
-      "url": ""
+      "url": "https://s0ftreset.github.io/Junipurrr/#world/hemlock-ridge"
     }
   ],
   "schemaVersion": 2,
@@ -1600,6 +1977,18 @@ window.JUNIPURRR_CONTENT = {
     ]
   },
   "collections": [
+    {
+      "id": "hemlock-ridge",
+      "title": "Dead End Social Club",
+      "subtitle": "Hemlock Ridge, West Virginia · Volumes I–IV",
+      "atmosphere": "Bellweather County · Population 6,400",
+      "theme": "stairs",
+      "description": "Four friends, one small Appalachian town and a very good chance somebody here knows your ex. Start with Cody at the Coal Dust Tavern or pick whichever man looks like the worst idea. Each volume stands on its own.",
+      "image": "assets/dead-end-social-club.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "3 / 1",
+      "lore": []
+    },
     {
       "id": "the-dragon-crown",
       "title": "THE DRAGON CROWN",
