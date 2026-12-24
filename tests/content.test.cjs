@@ -82,3 +82,22 @@ test('adult content and inherited adult worlds stay out of public browsing and l
 
 
 test('optional FictionLab profile survives exports and rejects unsafe links',()=>{const draft=C.clone(content);assert.equal(C.normalize(draft).fictionLabUrl,content.fictionLabUrl);delete draft.fictionLabUrl;assert.ok(C.valid(draft));draft.fictionLabUrl='';assert.ok(C.valid(draft));draft.fictionLabUrl='javascript:alert(1)';assert.equal(C.valid(draft),false)});
+
+test('the private inbox accepts bot requests and notes and rejects blank or unknown mail', async()=>{
+ const home={requestEndpoint:'https://formspree.io/f/example'};
+ const sent=[];
+ const send=async(url,options)=>{
+  assert.equal(url,home.requestEndpoint);
+  sent.push(JSON.parse(options.body));
+  return {ok:true,json:async()=>({ok:true})};
+ };
+ for(const subject of ['Bot request','Just yapping']){
+  const payload={subject,message:'Hello Juni',handle:''};
+  await C.submitRequest(home,payload,send);
+  assert.deepEqual(sent.at(-1),payload);
+  await assert.rejects(C.submitRequest(home,{subject,message:'   '},send));
+  await assert.rejects(C.submitRequest({...home,requestStatus:'paused'},payload,send));
+ }
+ await assert.rejects(C.submitRequest(home,{subject:'Unknown',message:'hello'},send));
+ assert.equal(sent.length,2);
+});

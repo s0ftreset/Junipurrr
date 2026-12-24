@@ -10,12 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;450;500;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=rose-moon-1">
-  <script src="core.js?v=comfort-20261210" defer></script>
+  <link rel="stylesheet" href="style.css?v=junis-mail-1">
+  <script src="core.js?v=junis-mail-1" defer></script>
   <script src="content.js?v=comfort-20261210" defer></script>
-  <script src="requests.js?v=adult-20261117" defer></script>
+  <script src="requests.js?v=junis-mail-1" defer></script>
   <script src="gallery.js?v=adult-20261117" defer></script>
-  <script src="app.js?v=rose-moon-1" defer></script>
+  <script src="app.js?v=junis-mail-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#collection">Skip to the collection</a>
@@ -35,6 +35,7 @@
       <a href="#comfort">Comfort corner</a>
       <a href="#desk">On my desk</a>
       <a href="#requests">Scene requests</a>
+      <a href="#bot-requests">Bot requests &amp; yapping</a>
       <a href="#music">On repeat</a>
       <a href="#about">About</a>
       <a class="nav-djai profile-link" href="https://dreamjourneyai.com/profile/junipurrr" target="_blank" rel="noopener noreferrer">DJAI <span aria-hidden="true">→</span></a>
@@ -121,20 +122,24 @@
     </section>
     <section class="request-section section-wrap" id="requests" aria-labelledby="request-title" tabindex="-1">
       <div class="request-intro">
-        <p class="eyebrow">Scene requests · for plot purposes, obviously</p>
-        <h2 id="request-title">make it <br>my problem <span aria-hidden="true">♡</span></h2>
-        <p>have a scene living in your head rent free? a conversation they absolutely need to have? a situation that would make everyone’s lives significantly worse?</p>
-        <p class="request-invitation">tell me. unfortunately, i can probably be convinced.</p>
-        <div class="request-reception"><button type="button" id="request-cricket" aria-label="Check with Cricket, the receptionist"><img src="assets/cricket.svg" alt="Cricket, your deeply unqualified receptionist" width="160" height="110" loading="lazy"></button><p><strong>Cricket · reception</strong><span>your proposal is important to us.<br>he is sitting on it.</span></p></div>
-        <p class="request-boundaries">requests are inspiration, not a guaranteed slot. i’ll pick up the ones that click with the characters and whatever my brain is currently cooperating with. please do not mistake my enthusiasm for a release date.</p>
+        <div>
+          <p class="eyebrow">a note for Juni · for plot purposes, obviously</p>
+          <h2 id="request-title">make it my problem <span aria-hidden="true">♡</span></h2>
+          <p class="request-boundaries">i take requests when an idea clicks. please do not mistake my enthusiasm for a release date.</p>
+        </div>
+        <div class="request-reception">
+          <button type="button" id="request-cricket" aria-label="Check with Cricket, the receptionist"><img src="assets/cricket.svg" alt="Cricket, your deeply unqualified receptionist" width="160" height="110" loading="lazy"></button>
+          <p><strong>Cricket · reception</strong><span id="cricket-reply" role="status">your proposal is important to us.<br>he is sitting on it.</span></p>
+        </div>
       </div>
-      <div class="request-paper">
-        <div class="request-paper-top"><span class="eyebrow">a note for Juni</span><span class="request-stamp" aria-hidden="true">☾</span></div>
+      <section class="request-paper" aria-labelledby="scene-title">
+        <div class="request-paper-top"><h3 id="scene-title">scene requests</h3><span class="request-stamp" aria-hidden="true">☾</span></div>
+        <p class="request-invitation">have a scene living in your head rent free? tell me. unfortunately, i can probably be convinced.</p>
         <p class="request-availability" id="request-availability">inbox opening soon</p>
         <p class="request-delivery" id="request-delivery">Cricket is still setting up the inbox. You can write an idea and keep a copy, but requests aren’t being sent yet.</p>
         <a class="button button-pink" id="request-hosted" hidden target="_blank" rel="noopener noreferrer">place this gently on my desk ↗</a>
-        <form id="scene-request-form">
-          <fieldset id="request-fields">
+        <form id="scene-request-form" aria-labelledby="scene-title" method="post">
+          <fieldset id="request-fields" class="request-fields">
             <legend class="sr-only">Your scene request</legend>
             <label for="request-subject">who are we bothering? <span>bot or universe · required</span></label>
             <select id="request-subject" name="subject" required><option value="">choose your next unfortunate attachment</option></select>
@@ -155,10 +160,41 @@
           </fieldset>
           <div class="request-actions"><button class="button button-pink" type="submit" id="request-send" disabled>place this gently on my desk</button><button class="text-link" type="button" id="request-copy">keep a copy</button></div>
           <p class="request-feedback" id="request-feedback" role="status" aria-live="polite"></p>
-          <div id="request-copy-fallback" hidden><label for="request-copy-text">Your request — select and copy this text</label><textarea id="request-copy-text" rows="7" readonly></textarea></div>
+          <div class="request-copy-fallback" id="request-copy-fallback" hidden><label for="request-copy-text">Your request — select and copy this text</label><textarea id="request-copy-text" rows="7" readonly></textarea></div>
         </form>
         <noscript><p>Please enable JavaScript to send a scene request.</p></noscript>
-      </div>
+      </section>
+      <section class="request-paper" id="bot-requests" tabindex="-1" aria-labelledby="mail-title">
+        <div class="request-paper-top"><h3 id="mail-title">bot requests &amp; yapping</h3><span class="request-stamp" aria-hidden="true">♡</span></div>
+        <p class="request-invitation">need a very specific man to ruin your life? or did one of mine already do that and now we need to talk?</p>
+        <p class="request-availability" id="mail-availability">inbox opening soon</p>
+        <p class="request-delivery" id="mail-delivery">Cricket is still setting up the inbox.</p>
+        <a class="button button-pink" id="mail-hosted" hidden target="_blank" rel="noopener noreferrer">leave me a note ↗</a>
+        <form id="mail-form" aria-labelledby="mail-title" method="post">
+          <fieldset id="mail-fields" class="request-fields">
+            <legend class="sr-only">A note for Juni</legend>
+            <fieldset class="request-moods mail-kind">
+              <legend>what brings you to my desk?</legend>
+              <div>
+                <label><input type="radio" name="kind" value="bot" checked><span>request a bot</span></label>
+                <label><input type="radio" name="kind" value="yap"><span>just here to yap</span></label>
+              </div>
+            </fieldset>
+            <label for="mail-character" data-bot-only>who’s on your mind? <span>character, fandom or original idea · optional</span></label>
+            <input id="mail-character" data-bot-only name="character" maxlength="160" placeholder="An original character, a whole universe, a suspiciously specific trope…">
+            <label for="mail-message"><b id="mail-prompt">give me the plot. or the vibes.</b> <span>your note · required</span></label>
+            <textarea id="mail-message" name="message" rows="6" maxlength="4000" required placeholder="A vampire who’s been paying your rent for 200 years and would really like to be invited in."></textarea>
+            <label for="mail-name">who’s this from? ♡ <span>your handle · optional</span></label>
+            <input id="mail-name" name="handle" maxlength="100" autocomplete="off" placeholder="Leave blank if you’re feeling mysterious.">
+            <label class="request-credit" data-bot-only><input type="checkbox" name="credit"><span>you can credit this handle if i make the bot. <small>optional. the note itself stays private.</small></span></label>
+            <div hidden aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          </fieldset>
+          <div class="request-actions"><button class="button button-pink" type="submit" id="mail-send" disabled>send my bot request</button><button class="text-link" type="button" id="mail-copy">keep a copy</button></div>
+          <p class="request-feedback" id="mail-feedback" role="status" aria-live="polite"></p>
+          <div class="request-copy-fallback" id="mail-copy-fallback" hidden><label for="mail-copy-text">Your note — select and copy this text</label><textarea id="mail-copy-text" rows="7" readonly></textarea></div>
+        </form>
+        <noscript><p>Please enable JavaScript to send a note.</p></noscript>
+      </section>
     </section>
     <section class="music-section section-wrap" id="music" aria-labelledby="music-title">
       <div class="music-copy">

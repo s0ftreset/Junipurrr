@@ -17,7 +17,9 @@
  function requestMode(home={}){if(home.requestStatus==='paused')return 'paused';if(requestEndpoint(home.requestEndpoint))return 'inline';if(safeUrl(home.requestFormUrl))return 'hosted';return 'unconnected'}
  async function submitRequest(home,payload,send=fetch){
   if(requestMode(home)!=='inline')throw new Error('Inbox unavailable');
-  if(!payload.subject||!payload.scene?.trim())throw new Error('Missing scene');
+  if('message' in payload){
+   if(!['Bot request','Just yapping'].includes(payload.subject)||!payload.message?.trim())throw new Error('Missing note');
+  }else if(!payload.subject||!payload.scene?.trim())throw new Error('Missing scene');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
   try{const response=await send(requestEndpoint(home.requestEndpoint),{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
    if(!response.ok)throw new Error('Delivery not confirmed');const result=await response.json();if(result.errors||result.ok===false)throw new Error('Delivery not confirmed');return true;
