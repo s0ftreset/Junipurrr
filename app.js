@@ -186,7 +186,7 @@
   b.setAttribute('aria-pressed',String(active));article.append(a,b);return article;
  }
  function renderFeatured(){const s=C.mainStories(content).find(s=>s.id===content.home.featuredId);$('#featured').hidden=!s;if(!s)return;const a=link('',storyLink(s),'featured-art');a.append(cover(s));a.setAttribute('aria-label',`Explore featured story ${s.title}`);const n=el('div','featured-copy');const badge=popularity(s);if(badge)n.append(badge);n.append(el('p','eyebrow',kindName(s)+' · '+s.subtitle),el('h2','',s.title),el('p','',s.description));if(content.home.featuredNote)n.append(el('p','handwritten',content.home.featuredNote));n.append(link('Open this story →',storyLink(s),'button button-pink'));$('#featured-story').replaceChildren(a,n)}
- function renderCollections(){const cards=publicContent().collections.filter(w=>C.onMain(w)&&C.mainStories(content).some(s=>s.worldId===w.id)).map(w=>{const n=link('',worldLink(w),'collection-door theme-'+w.theme);n.dataset.world=w.id;n.append(cover(worldArt(w)),el('h3','',w.title),el('p','',w.subtitle));const count=C.mainStories(content).filter(s=>s.worldId===w.id).length;n.append(el('span','door-count',`${count} ${count===1?'story':'stories'} · Enter this world →`));return n});$('#collection-grid').replaceChildren(...cards);if(!cards.length)$('#collection-grid').append(el('p','','New worlds are taking shape at the desk.'))}
+ function renderCollections(){const cards=publicContent().collections.filter(w=>C.onMain(w)&&C.mainStories(content).some(s=>s.worldId===w.id)).map(w=>{const n=link('',worldLink(w),'collection-door theme-'+w.theme);n.dataset.world=w.id;n.append(worldCover(w),el('h3','',w.title),el('p','',w.subtitle));const count=C.mainStories(content).filter(s=>s.worldId===w.id).length;n.append(el('span','door-count',`${count} ${count===1?'story':'stories'} · Enter this world →`));return n});$('#collection-grid').replaceChildren(...cards);if(!cards.length)$('#collection-grid').append(el('p','','New worlds are taking shape at the desk.'))}
  function noteCard(n){const a=el('article','project-note');if(n.image)a.append(img(n.image,n.title,'project-image'));const top=el('div','note-top');top.append(el('h3','',n.title),el('span','status-pill',stageNames[n.status]||n.status||'Being written'));a.append(top);if(n.subtitle)a.append(el('p','note-subtitle',n.subtitle));a.append(el('p','note-body',n.description));const s=content.worlds.find(s=>s.id===n.storyId);if(s)a.append(link('Open the story →',storyLink(s),'text-link'));else if(C.safeUrl(n.url))a.append(link('Take a peek →',C.safeUrl(n.url),'text-link',true));return a}
  function renderNotes(){const notes=publicContent().notes.filter(n=>C.onMain(n)&&!content.worlds.some(s=>s.id===n.storyId&&!C.onMain(s)));const live=notes.filter(n=>n.status!=='Finished'),done=notes.filter(n=>n.status==='Finished');$('#desk-notes').replaceChildren(...live.map(noteCard));if(!live.length)$('#desk-notes').append(el('p','desk-empty','The desk is clear. Cricket is taking full credit.'));$('#released-notes').replaceChildren();if(done.length)$('#released-notes').append(el('h3','released-heading','Escaped the drafts'),...done.map(noteCard))}
  function renderComfort(){
@@ -246,11 +246,16 @@
   const grid=el('div','world-grid');grid.append(...stories.map(card));body.append(grid);
   view.replaceChildren(link('← The Library','#library','text-link world-return'),head,body);document.title='Anime · Junipurrr';
  }
- function worldArt(w){
-  if(w.image)return w;
+ function worldCover(w,extra=''){
+  if(w.image)return cover(w,extra);
   const options=C.mainStories(content).filter(s=>s.worldId===w.id&&s.image);
   const art=options.find(s=>s.kind==='scenario')||options[0];
-  return art?{...w,image:art.image}:w;
+  const panel=cover(art?{...w,image:art.image}:w,extra);
+  if(w.id==='briar-creek'&&options.length===2){
+   panel.classList.add('paired-art');
+   panel.style.backgroundImage=options.map(s=>'url('+JSON.stringify(C.safeUrl(s.image,true))+')').join(',');
+  }
+  return panel;
  }
  function worldExtras(body,list){
   const cast=el('section','world-cast'),links=el('div','cast-links');
@@ -272,7 +277,7 @@
    body.append(section);
   }
  }
- function renderWorld(w){if(w.id==='anime'){renderAnime(w);return}const view=$('#detail-view');view.className='detail-view theme-'+w.theme;const bread=link(w.shelf==='anime'?'← Back to Anime':'← The World Atlas',w.shelf==='anime'?'#world/anime':'#worlds','text-link world-return');const head=el('header','world-entrance');head.dataset.world=w.id;head.append(cover(worldArt(w),'world-landscape'),el('p','eyebrow',w.atmosphere||'A world by Juni'),el('h1','',w.title),el('p','entrance-subtitle',w.subtitle),el('p','world-description',w.description));const body=el('div','story-body');const companion=websiteSection(w);if(companion)body.append(companion);const list=(C.isAdult(w,content)?content:publicContent()).worlds.filter(s=>s.worldId===w.id);const section=el('section');section.append(el('p','eyebrow','Find your way in'),el('h2','','Stories from this world'));const grid=el('div','world-grid');grid.append(...list.map(card));section.append(grid);if(!list.length)section.append(el('p','','A new story is taking shape. Visit the desk for updates.'));body.append(section);worldExtras(body,list);const lore=loreSection(w.lore);if(lore)body.append(lore);view.replaceChildren(bread,head,body);document.title=w.title+' · Junipurrr';}
+ function renderWorld(w){if(w.id==='anime'){renderAnime(w);return}const view=$('#detail-view');view.className='detail-view theme-'+w.theme;const bread=link(w.shelf==='anime'?'← Back to Anime':'← The World Atlas',w.shelf==='anime'?'#world/anime':'#worlds','text-link world-return');const head=el('header','world-entrance');head.dataset.world=w.id;head.append(worldCover(w,'world-landscape'),el('p','eyebrow',w.atmosphere||'A world by Juni'),el('h1','',w.title),el('p','entrance-subtitle',w.subtitle),el('p','world-description',w.description));const body=el('div','story-body');const companion=websiteSection(w);if(companion)body.append(companion);const list=(C.isAdult(w,content)?content:publicContent()).worlds.filter(s=>s.worldId===w.id);const section=el('section');section.append(el('p','eyebrow','Find your way in'),el('h2','','Stories from this world'));const grid=el('div','world-grid');grid.append(...list.map(card));section.append(grid);if(!list.length)section.append(el('p','','A new story is taking shape. Visit the desk for updates.'));body.append(section);worldExtras(body,list);const lore=loreSection(w.lore);if(lore)body.append(lore);view.replaceChildren(bread,head,body);document.title=w.title+' · Junipurrr';}
  function renderAdultGate(){
   const view=$('#detail-view');
   view.className='detail-view adult-view';

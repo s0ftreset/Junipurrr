@@ -126,3 +126,17 @@
 [data-world] .world-cover.has-image > span {display:none}
 [data-world=elyndor].world-entrance .world-landscape {background-position:50% 22%}
 .world-entrance[data-world] .world-landscape.has-image:after {background:linear-gradient(0deg,#09080b55,transparent 45%)}
+
+/* Crestwick’s profile page and Briar Creek’s two cover portraits */
+[data-world=crestwick] {--accent:#ff91c5;background:#150e17;border:1px solid #a8427b}
+[data-world=crestwick].world-entrance:after {content:'♫  xX Online now Xx';text-transform:uppercase;transform:none;color:#ffa6d2}
+[data-world=crestwick].world-entrance h1 {font:600 clamp(2rem,5vw,4rem)/1.1 var(--sans);letter-spacing:-.04em}
+[data-world=crestwick].world-entrance+.story-body .cast-links {font:500 1rem/1.45 monospace}
+[data-world=briar-creek] {--accent:#ffd095;background:linear-gradient(#36211a,#261713);border:3px double #ba8057}
+[data-world=briar-creek] .world-cover.has-image.paired-art {
+ background-repeat:no-repeat;background-position:left 28%,right 28%;background-size:50% auto;
+ aspect-ratio:2/1;height:auto;min-height:0;
+}
+[data-world=briar-creek].world-entrance .world-landscape.paired-art {max-width:800px;margin-inline:auto}
+[data-world=briar-creek].world-entrance:after {content:'✧  Welcome to big sky country  ✧'}
+.world-card .story-popularity.is-compact:has(.popularity-label:only-child) {margin-right:0;overflow-wrap:anywhere}

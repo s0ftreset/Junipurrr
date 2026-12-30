@@ -207,6 +207,223 @@ window.JUNIPURRR_CONTENT = {
       "flag": "Five musicians. One group chat I would pay very real money to read."
     },
     {
+      "id": "the-kings-undoing",
+      "category": "original",
+      "kind": "scenario",
+      "worldId": "",
+      "added": "2026-12-30",
+      "url": "https://dreamjourneyai.com/creation/d32cfd7b-244e-4228-8cc4-bfdfa5c1c98b",
+      "image": "assets/the-kings-undoing.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "complications": [],
+      "cast": [
+        {
+          "name": "Emeric Vaudren",
+          "role": "The second son who inherited the crown and his brother’s marriage treaty."
+        },
+        {
+          "name": "Tristan Vaudren",
+          "role": "The elder prince who walked away from the throne for love."
+        },
+        {
+          "name": "Rosalind Viremoor",
+          "role": "Six years with Emeric make for a great deal of history to bring to someone else’s wedding."
+        }
+      ],
+      "starts": [],
+      "lore": [],
+      "title": "The King’s Undoing",
+      "subtitle": "Arkenfell · The Vaudren brothers",
+      "theme": "manor",
+      "tags": [
+        "Omegaverse",
+        "Political marriage",
+        "Court intrigue"
+      ],
+      "facets": [
+        "Arranged marriage",
+        "Fantasy"
+      ],
+      "moods": {
+        "setting": "fantasy",
+        "intensity": "devastating"
+      },
+      "description": "The treaty promised your hand to Tristan Vaudren. Today you’re marrying his younger brother, King Emeric. And this morning, the man everyone buried sent a letter.",
+      "playerRole": "Your marriage seals a treaty. The court has already changed the name of the groom once. How much more of your future you let them decide is up to you.",
+      "flag": "personally i think the dead should have to RSVP like everybody else."
+    },
+    {
+      "id": "callum-rourke",
+      "category": "original",
+      "kind": "character",
+      "worldId": "",
+      "added": "2026-12-30",
+      "url": "https://dreamjourneyai.com/creation/8e729941-12d8-4e54-b9e2-9d18219237ae",
+      "image": "assets/callum-rourke.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "complications": [],
+      "cast": [
+        {
+          "name": "Imogen Rourke",
+          "role": "Your best friend and Callum’s younger sister."
+        },
+        {
+          "name": "Mack",
+          "role": "Callum’s black Labrador. Easily the most approachable member of the household."
+        }
+      ],
+      "starts": [],
+      "lore": [],
+      "title": "Callum Rourke",
+      "subtitle": "Auckland · Your best friend’s brother",
+      "theme": "lounge",
+      "tags": [
+        "Rugby",
+        "Best friend’s brother",
+        "Almost groom"
+      ],
+      "facets": [
+        "Modern"
+      ],
+      "moods": {
+        "setting": "modern",
+        "connection": "history",
+        "intensity": "tangled"
+      },
+      "description": "Callum Rourke can keep fifteen men in formation under stadium lights. He came considerably closer to the altar than he’d like to discuss, and now there’s the small matter of what to tell his sister about you.",
+      "playerRole": "Imogen Rourke is your best friend. Her older brother is a rugby captain with a short temper, a very public career and one spectacularly inconvenient place in your life.",
+      "flag": "imogen is going to find out. i would strongly suggest she hears it from you."
+    },
+    {
+      "id": "all-our-bad-habits",
+      "category": "original",
+      "kind": "scenario",
+      "worldId": "crestwick",
+      "added": "2026-12-30",
+      "url": "https://dreamjourneyai.com/creation/abb7c4e9-c4c9-4dcb-9077-6c85616b54e1",
+      "image": "assets/all-our-bad-habits.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "complications": [],
+      "cast": [
+        {
+          "name": "Travis Anthony Beckett",
+          "role": "You might know him better as xX TRAVIS TRAGEDY Xx."
+        },
+        {
+          "name": "Tiffany Jade Monroe",
+          "role": "Tiffany Tragedy™ ♡ on MySpace. Check the latest bulletin."
+        },
+        {
+          "name": "Ryan Matthew Brooks",
+          "role": "Online as RYAN vs. GRAVITY. Shane McKay’s childhood friend."
+        },
+        {
+          "name": "Shane McKay",
+          "role": "Behind the counter at the skate shop. You’ll find him online as shane.exe."
+        },
+        {
+          "name": "Scarlett Jade Holloway",
+          "role": "Piercing studio by day, Scarlett Sin™ on MySpace."
+        }
+      ],
+      "starts": [],
+      "lore": [],
+      "title": "All Our Bad Habits",
+      "subtitle": "Crestwick · Summer 2008",
+      "theme": "stage",
+      "tags": [
+        "Adult ensemble",
+        "MySpace",
+        "Messy romance"
+      ],
+      "facets": [
+        "Friends",
+        "Shared history",
+        "I want to make questionable decisions"
+      ],
+      "moods": {
+        "setting": "modern",
+        "connection": "open",
+        "intensity": "tangled"
+      },
+      "description": "It’s summer 2008 in Crestwick, Washington. Somebody just got bumped out of a MySpace Top 8, the AIM away messages are getting pointed, and everyone involved is going to the same party tonight.",
+      "playerRole": "Step into an adult circle of friends, exes and people who really should have logged off an hour ago. Decide who already has your number and who gets to find out what happened last night.",
+      "highlight": "Junipurrr × AmandaDigsOk × HouseOfNyx",
+      "flag": "if you’re wondering whether the lyrics in their away message are about you, so is everybody else."
+    },
+    {
+      "id": "everybodys-darlin",
+      "category": "original",
+      "kind": "character",
+      "worldId": "briar-creek",
+      "added": "2026-12-30",
+      "url": "https://dreamjourneyai.com/creation/9a391a34-c78a-4be2-8133-06b597f403f8",
+      "image": "assets/everybodys-darlin.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": [],
+      "title": "Everybody’s Darlin’",
+      "subtitle": "Delaney Rae Hollis · Briar Creek",
+      "theme": "desert",
+      "tags": [
+        "Western romance",
+        "Small town",
+        "Barrel racing"
+      ],
+      "facets": [
+        "Modern"
+      ],
+      "moods": {
+        "setting": "modern",
+        "connection": "open",
+        "intensity": "tangled"
+      },
+      "description": "Delaney Rae Hollis used to chase the clock on horseback. These days she’s behind the bar at the Copper Spur, saving up to put her name on the deed. Half of Briar Creek has mistaken a little flirting for a promise. Ask the other half how that went.",
+      "playerRole": "Start with a drink at the Spur, a little rodeo history or a face Delaney already knows across a crowded room. You decide how far back the two of you go.",
+      "flag": "she called you darlin’. she also called the man delivering the ice darlin’."
+    },
+    {
+      "id": "the-trouble-with-cowboys",
+      "category": "original",
+      "kind": "character",
+      "worldId": "briar-creek",
+      "added": "2026-12-30",
+      "url": "https://dreamjourneyai.com/creation/acd14fb7-4cbd-4282-ba2f-d79a79fb644b",
+      "image": "assets/the-trouble-with-cowboys.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "1 / 1",
+      "complications": [],
+      "cast": [],
+      "starts": [],
+      "lore": [],
+      "title": "The Trouble with Cowboys",
+      "subtitle": "Dallas James Hollis · Briar Creek",
+      "theme": "desert",
+      "tags": [
+        "Western romance",
+        "Small town",
+        "Bull riding"
+      ],
+      "facets": [
+        "Modern",
+        "I want to make questionable decisions"
+      ],
+      "moods": {
+        "setting": "modern",
+        "connection": "open",
+        "intensity": "tangled"
+      },
+      "description": "Dallas James Hollis is a two-time national bull riding champion and a Montana rancher with an excellent thing going as a bachelor. He’ll happily give you his hat for the evening. Plans for next weekend are a much bigger ask.",
+      "playerRole": "Meet Dallas on the rodeo circuit or catch him back home in Briar Creek. Whether you’ve heard the stories, lived through a few or just want to see him ride is up to you.",
+      "flag": "eight seconds is a very impressive commitment in exactly one part of this man’s life."
+    },
+    {
       "id": "saevrik-ithraen",
       "title": "Congratulations! It's a Human! | Saevrik Ithraen",
       "subtitle": "Concordia · A ninety-day courtship",
@@ -2153,6 +2370,16 @@ window.JUNIPURRR_CONTENT = {
   ],
   "notes": [
     {
+      "id": "wip-of-fates-and-feral-things",
+      "title": "Of Fates & Feral Things",
+      "subtitle": "Neither beast nor god, but something in between.",
+      "description": "i went down the rabbit hole with a deck of tarot cards and came back with an Alice in Wonderland scenario. the Major Arcana have faces now. several of them have teeth. ♡",
+      "status": "Draft",
+      "image": "",
+      "storyId": "",
+      "url": ""
+    },
+    {
       "id": "wip-hemlock-ridge",
       "title": "Hemlock Ridge",
       "subtitle": "Dead End Social Club · Volumes I–IV",
@@ -2182,6 +2409,28 @@ window.JUNIPURRR_CONTENT = {
     ]
   },
   "collections": [
+    {
+      "id": "crestwick",
+      "title": "All Our Bad Habits",
+      "subtitle": "Crestwick, Washington · Summer 2008",
+      "atmosphere": "Junipurrr × AmandaDigsOk × HouseOfNyx",
+      "description": "Start at Blackwood Skatepark, catch a double feature at the Sunset Drive-In or see who’s still awake on AIM. By morning, someone will have posted a bulletin about it.",
+      "theme": "stage",
+      "image": "assets/crestwick.webp",
+      "artworkLayout": "poster",
+      "artworkRatio": "3 / 1",
+      "lore": []
+    },
+    {
+      "id": "briar-creek",
+      "title": "Briar Creek",
+      "subtitle": "Montana · Two ways into town",
+      "atmosphere": "The Copper Spur · The rodeo circuit",
+      "description": "Pull up a stool at the Copper Spur for Delaney’s story or head to the chutes for Dallas’s. Either way, somebody in town is going to know how your night ended before you’ve had breakfast.",
+      "theme": "desert",
+      "image": "",
+      "lore": []
+    },
     {
       "id": "hemlock-ridge",
       "title": "Dead End Social Club",
