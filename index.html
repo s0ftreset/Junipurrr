@@ -11,11 +11,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;450;500;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=moonlit-juni-1">
-  <script src="core.js?v=hemlock-1" defer></script>
-  <script src="content.js?v=hemlock-1" defer></script>
+  <link rel="stylesheet" href="library.css?v=library-1">
+  <script src="library.js?v=library-1" defer></script>
+  <script src="core.js?v=library-1" defer></script>
+  <script src="content.js?v=library-1" defer></script>
   <script src="requests.js?v=junis-mail-1" defer></script>
   <script src="gallery.js?v=adult-20261117" defer></script>
-  <script src="app.js?v=junis-mail-1" defer></script>
+  <script src="app.js?v=library-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#collection">Skip to the collection</a>
@@ -27,16 +29,17 @@
   <header class="site-header">
     <a class="wordmark" href="#home" aria-label="Junipurrr home">Junipurrr<span aria-hidden="true"> ☾</span></a>
     <nav aria-label="Main navigation">
+      <a href="#library">Library</a>
       <a href="#collection">Stories</a>
       <a href="#worlds">Worlds</a>
-      <a href="#world/anime">Anime</a>
+      <a href="#collection/saved">♡ Saved</a>
       <a href="#gallery">Gallery</a>
       <a href="#adult" aria-label="After dark — adults 18 and older">18+</a>
-      <a href="#comfort">Comfort corner</a>
-      <a href="#desk">On my desk</a>
-      <a href="#requests">Scene requests</a>
-      <a href="#bot-requests">Bot requests &amp; yapping</a>
-      <a href="#music">On repeat</a>
+      <a href="#comfort">Comfort</a>
+      <a href="#desk">Desk</a>
+      <a href="#requests">Scenes</a>
+      <a href="#bot-requests">Bot requests &amp; yap</a>
+      <a href="#music">Music</a>
       <a href="#about">About</a>
       <a class="nav-djai profile-link" href="https://dreamjourneyai.com/profile/junipurrr" target="_blank" rel="noopener noreferrer">DJAI <span aria-hidden="true">→</span></a>
     </nav>
@@ -53,13 +56,13 @@
         <p class="hero-tagline">A little lore.<br>A lot of emotional damage.</p>
         <p class="hero-description">Character bots, tangled stories, and<br class="desktop-break"> whatever I’m currently cooking.</p>
         <div class="hero-actions">
-          <a class="button button-pink" href="#collection">Find a story <span aria-hidden="true">→</span></a>
+          <a class="button button-pink" href="#library">Enter the library <span aria-hidden="true">→</span></a>
           <a class="text-link" href="#worlds">Explore a world →</a>
           <a class="text-link" href="#desk">Peek at my desk →</a>
         </div>
         <div class="hero-footnote"><span class="little-star" aria-hidden="true">✦</span> Original worlds · Fandom AUs · Slow burns</div>
         <div class="hero-bottom">
-          <span><strong>01</strong> / THE COLLECTION</span>
+          <span><strong>01</strong> / THE LIBRARY</span>
           <span>SCROLL TO GET ATTACHED ↓</span>
         </div>
       </div>
@@ -79,30 +82,20 @@
     </div>
     <section class="study-note section-wrap" aria-label="A note from Juni"><span class="note-pin" aria-hidden="true">✧</span><div><p class="eyebrow">A note from Juni</p><p id="juni-note"></p><span class="handwritten">with love & questionable judgment, Juni ♡</span></div><button class="cricket-mini" type="button" data-cricket aria-label="Check on Cricket"><img src="assets/cricket.svg" alt="Cricket, a sleeping orange tabby"><span>Cricket · Editorial Supervisor</span></button></section>
     <section class="featured-section section-wrap" id="featured" aria-labelledby="featured-label"><p class="eyebrow" id="featured-label">Currently enabling this obsession</p><div id="featured-story"></div></section>
-    <section class="collection section-wrap" id="collection" aria-labelledby="collection-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">Pick a door. Get attached.</p><h2 id="collection-title">The collection<span aria-hidden="true"> ✧</span></h2></div>
-        <p class="section-aside">Different worlds.<br>Same unfortunate attachment issues.</p>
-      </div>
-      <div class="discovery-bar"><div><p class="eyebrow">Not sure where to start?</p><p>There’s a very specific kind of trouble for everyone.</p></div><button class="button button-pink" id="open-mood" type="button">Find my next questionable attachment →</button><button class="text-link" type="button" data-random>Let Cricket choose 🐾</button></div>
-      <p class="anime-folder-link">Looking for the anime bots? <a class="text-link" href="#world/anime">They have their own folder →</a></p>
-      <div class="kind-tabs" role="group" aria-label="Story type"><button type="button" data-kind="all" aria-pressed="true">All stories</button><button type="button" data-kind="character" aria-pressed="false">Characters</button><button type="button" data-kind="scenario" aria-pressed="false">Scenarios</button><button type="button" id="saved-filter" aria-pressed="false">♡ Saved</button></div>
-      <div class="collection-toolbar">
-        <div class="filters" role="group" aria-label="Filter collection">
-          <button type="button" data-filter="all" aria-pressed="true">All genres</button>
-          <button type="button" data-filter="original" aria-pressed="false">Original</button>
-          <button type="button" data-filter="fandom" aria-pressed="false">Fandom AUs</button>
-          <button type="button" data-filter="fantasy" aria-pressed="false">Fantasy</button>
-        </div>
-        <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">Search the collection</span><input type="search" id="collection-search" placeholder="Search worlds, tags, or vibes…" autocomplete="off"></label>
-      </div>
-      <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
-      <div class="world-grid" id="world-grid"></div>
-      <div class="empty-state" id="empty-state" hidden><img src="assets/cricket.svg" alt="Cricket resting after his search"><h3>Cricket checked under the furniture.</h3><p id="empty-message">Nothing. Try another word or clear your filters.</p><button class="button" id="clear-search" type="button">Show all stories</button></div>
-      <noscript><p>The collection needs JavaScript to display. You can still <a href="https://dreamjourneyai.com/profile/junipurrr">browse Junipurrr on DJAI</a>.</p></noscript>
-      <div class="collection-bottom"><span aria-hidden="true">✧</span><p>Your next attachment is waiting over on DJAI.</p><a class="text-link profile-link" href="https://dreamjourneyai.com/profile/junipurrr" target="_blank" rel="noopener noreferrer">Visit my profile <span aria-hidden="true">→</span></a></div>
+    <section id="fresh" class="section-wrap" aria-labelledby="fresh-title">
+      <div class="section-heading"><div><p class="eyebrow">Look what followed me home</p><h2 id="fresh-title">Fresh off my desk</h2></div><a class="text-link" href="#collection">All stories →</a></div>
+      <div class="world-grid" id="fresh-grid"></div>
     </section>
-    <section id="worlds" class="world-directory section-wrap" aria-labelledby="worlds-title"><div class="section-heading"><div><p class="eyebrow">A door into somewhere else</p><h2 id="worlds-title">The worlds <span aria-hidden="true">✧</span></h2></div><p class="section-aside">Come for one person.<br>Stay for the entire universe.</p></div><div id="collection-grid" class="collection-grid"></div></section>
+    <section id="library" class="section-wrap" tabindex="-1" aria-labelledby="library-title">
+      <div class="section-heading"><div><p class="eyebrow">Pick a door. Get attached.</p><h2 id="library-title">The Library <span aria-hidden="true">✧</span></h2></div>
+        <a class="button" href="#collection">Search all stories →</a></div>
+      <nav id="doors" aria-label="Library sections"></nav>
+      <div class="library-notes">
+        <a id="weekly"><img src="assets/cricket.svg" alt="" width="68" height="52"><span><small>Cricket’s pick of the week</small><strong></strong></span></a>
+        <a href="#collection/picks">♡ Juni’s favorites</a><a href="#collection/updated">✧ Recently renovated</a>
+      </div>
+      <section id="recent" hidden><div><h3>Back for more?</h3><span>Last visited on this browser</span><button class="text-link" type="button" id="forget">Clear history</button></div><div id="recent-links"></div></section>
+    </section>
     <section class="comfort-section section-wrap" id="comfort" aria-labelledby="comfort-title" tabindex="-1">
       <div class="comfort-heading">
         <div><p class="eyebrow">The stories I come home to</p><h2 id="comfort-title">Comfort corner <span aria-hidden="true">♡</span></h2></div>
@@ -210,7 +203,28 @@
       <div class="about-portrait"><img src="assets/juni-portrait.webp?v=moonlit-juni-1" alt="Juni with black hair, blonde streaks, a lace veil and silver cross earrings, holding her ornate pink axe" width="1199" height="1312" loading="lazy"><span aria-hidden="true">✧</span></div>
       <div class="about-copy"><p class="eyebrow">The person behind the lore</p><h2 id="about-title">Hi, I’m Juni.</h2><p id="about-text"></p><p class="about-signature">Professional enabler of bad decisions.<br>Curator of expensive emotional damage.</p><div class="about-links"><a class="button profile-link" href="https://dreamjourneyai.com/profile/junipurrr" target="_blank" rel="noopener noreferrer">Find me on DJAI →</a><a class="button fictionlab-link" href="https://fictionlab.ai/user/019f42a9-a53e-75ea-ac40-273946676e3e" target="_blank" rel="noopener noreferrer">Find me on FictionLab</a><button class="text-link" id="copy-discord" type="button">Copy Discord handle <span aria-hidden="true">♡</span></button></div><span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></div>
     </section>
-</div><article id="detail-view" class="detail-view" hidden tabindex="-1"></article>
+</div>
+    <section class="collection section-wrap" id="collection" aria-labelledby="collection-title" tabindex="-1" hidden>
+      <a class="text-link" href="#library">← The Library</a>
+      <div class="section-heading"><div><p class="eyebrow" id="shelf-note"></p><h2 id="collection-title"></h2></div><div class="shelf-actions"><button id="open-mood" class="text-link" type="button">Match my mood ♡</button><button class="text-link" type="button" data-random>Let Cricket choose 🐾</button></div></div>
+      <nav id="shelves" aria-label="Browse shelves"></nav>
+      <div class="finding-tools">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">Search stories, cast, worlds or tropes</span><input type="search" id="collection-search" placeholder="Search titles, cast, worlds, tropes…" autocomplete="off"></label>
+        <button type="button" id="refine" aria-controls="facets" aria-expanded="false">Filters ＋</button>
+        <select id="order" aria-label="Sort stories"><option value="newest">Newest added</option><option value="oldest">Oldest added</option><option value="az">A – Z</option><option value="updated">Recently updated</option><option value="chats">Most chatted · recorded only</option></select>
+        <div class="layout" role="group" aria-label="Display"><button type="button" data-layout="grid" aria-pressed="true">Grid</button><button type="button" data-layout="list" aria-pressed="false">List</button></div>
+      </div>
+      <div id="facets" hidden><p>Pick any within a row. Each new row narrows the search.</p></div>
+      <div id="active-filters"></div>
+      <div class="matches"><span id="result-count" role="status"></span><button class="text-link" type="button" id="clear-filters">Reset filters</button></div>
+      <p id="ranking" hidden>Only stories with a recorded chat milestone appear here. Counts are snapshots from DJAI.</p>
+      <div class="world-grid" id="world-grid"></div>
+      <div class="empty-state" id="empty-state" hidden><img src="assets/cricket.svg" alt="Cricket resting after his search"><h3>Cricket checked under the furniture.</h3><p id="empty-message">Nothing. Try another word or clear your filters.</p><button class="button" id="clear-search" type="button">Show all stories</button></div>
+      <noscript><p>The collection needs JavaScript to display. You can still <a href="https://dreamjourneyai.com/profile/junipurrr">browse Junipurrr on DJAI</a>.</p></noscript>
+      <div class="collection-bottom"><span aria-hidden="true">✧</span><p>Your next attachment is waiting over on DJAI.</p><a class="text-link profile-link" href="https://dreamjourneyai.com/profile/junipurrr" target="_blank" rel="noopener noreferrer">Visit my profile <span aria-hidden="true">→</span></a></div>
+    </section>
+    <section id="worlds" hidden tabindex="-1" class="world-directory section-wrap" aria-labelledby="worlds-title"><a class="text-link" href="#library">← The Library</a><div class="section-heading"><div><p class="eyebrow">A door into somewhere else</p><h2 id="worlds-title">The World Atlas <span aria-hidden="true">✧</span></h2></div><p class="section-aside">Come for one person.<br>Stay for the entire universe.</p></div><div id="collection-grid" class="collection-grid"></div></section>
+    <article id="detail-view" class="detail-view" hidden tabindex="-1"></article>
   </main>
   <footer class="site-footer"><a class="wordmark" href="#home">Junipurrr <span aria-hidden="true">☾</span></a><p>Made with love, lore & questionable decisions.</p><a class="text-link fictionlab-link" href="https://fictionlab.ai/user/019f42a9-a53e-75ea-ac40-273946676e3e" target="_blank" rel="noopener noreferrer">FictionLab</a><button class="studio-link" id="open-studio" type="button">Creator desk</button><a href="#home" aria-label="Back to top">↑</a></footer>
   <dialog id="mood-dialog" class="world-dialog mood-dialog" aria-labelledby="mood-title"><button class="dialog-close" type="button" aria-label="Close mood picker">×</button><p class="eyebrow">A little matchmaking. A little menace.</p><h2 id="mood-title">What’s your weakness?</h2><p>Choose what appeals. Leave any answer open.</p><form id="mood-form"><div id="mood-questions"></div><button class="button button-pink" type="submit">Find my stories →</button><button type="button" class="text-link" id="reset-mood">Start over</button></form><div id="mood-results" aria-live="polite"></div></dialog>

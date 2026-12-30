@@ -195,7 +195,16 @@ window.JUNIPURRR_CONTENT = {
       "statsNote": "Chat count updated November 11, 2026.",
       "websiteUrl": "https://s0ftreset.github.io/afterpages/#/",
       "websiteTitle": "Go deeper into FOXGLOVE",
-      "websiteDescription": "The band has receipts. Iris kept the photographs. Explore the companion website for character dossiers, songs, backstage photos, and the wider music scene."
+      "websiteDescription": "The band has receipts. Iris kept the photographs. Explore the companion website for character dossiers, songs, backstage photos, and the wider music scene.",
+      "added": "2026-10-27",
+      "updated": "2026-11-11",
+      "pick": true,
+      "facets": [
+        "Friends",
+        "I want to make questionable decisions",
+        "Found family"
+      ],
+      "flag": "Five musicians. One group chat I would pay very real money to read."
     },
     {
       "id": "saevrik-ithraen",
@@ -223,7 +232,12 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Forced proximity"
+      ],
+      "flag": "He made a ninety-day plan. For dating you. I need to see the spreadsheet."
     },
     {
       "id": "percival-ainsworth",
@@ -252,7 +266,15 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Historical",
+        "Supernatural",
+        "Fantasy",
+        "I want to make questionable decisions"
+      ],
+      "flag": "The duke would like a taste. Personally, I’d have asked about the dental situation first."
     },
     {
       "id": "the-heresy-of-devotion",
@@ -280,7 +302,14 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Fantasy",
+        "Arranged marriage",
+        "Forbidden romance"
+      ],
+      "flag": "Some people send their regrets. Riardon interrupts the wedding."
     },
     {
       "id": "mordecai-alcazar",
@@ -308,7 +337,13 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Historical",
+        "I want to make questionable decisions"
+      ],
+      "flag": "He packed your bags for you. Please take a moment to locate the lifeboats."
     },
     {
       "id": "cody-hensley",
@@ -337,7 +372,13 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Small town",
+        "Exes"
+      ],
+      "flag": "He knows your usual. Unfortunately, so does everybody else in town."
     },
     {
       "id": "garrett-briggs",
@@ -366,7 +407,12 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Small town"
+      ],
+      "flag": "Excellent in a crisis. Unless it’s his own."
     },
     {
       "id": "isaiah-bennett",
@@ -395,7 +441,12 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Small town"
+      ],
+      "flag": "Fern has adjusted beautifully. We’re still waiting on Isaiah."
     },
     {
       "id": "jesse-callahan",
@@ -424,7 +475,13 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Small town",
+        "Second chance"
+      ],
+      "flag": "Two days before the wedding, Jesse? TWO?"
     },
     {
       "id": "somewhere-soft-to-land",
@@ -453,7 +510,12 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Small town",
+        "Modern"
+      ]
     },
     {
       "id": "kaspar-grimmwald",
@@ -482,7 +544,13 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23",
+      "facets": [
+        "Fantasy",
+        "Court intrigue"
+      ],
+      "flag": "Christmas dinner with a prince and the very real possibility of running into an ex. Festive."
     },
     {
       "id": "itsuki-shiranui",
@@ -512,7 +580,8 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23"
     },
     {
       "id": "reika-shiranui",
@@ -542,7 +611,8 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23"
     },
     {
       "id": "ronan-khoury",
@@ -572,7 +642,8 @@ window.JUNIPURRR_CONTENT = {
       "complications": [],
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-12-23"
     },
     {
       "id": "beneath-the-bloom",
@@ -603,7 +674,15 @@ window.JUNIPURRR_CONTENT = {
       "moods": {},
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-11-17",
+      "facets": [
+        "Modern",
+        "Small town",
+        "Open-ended",
+        "Absolutely ruin my fucking day"
+      ],
+      "flag": "I promised you a farm. I made no promises about the neighbors."
     },
     {
       "id": "love-island-season-one",
@@ -634,7 +713,15 @@ window.JUNIPURRR_CONTENT = {
       "moods": {},
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-11-17",
+      "facets": [
+        "Fantasy",
+        "Forced proximity",
+        "Open-ended",
+        "I want to make questionable decisions"
+      ],
+      "flag": "You’re about to have terrible taste on television. I support you."
     },
     {
       "id": "styrmir-hrafnsson",
@@ -665,7 +752,14 @@ window.JUNIPURRR_CONTENT = {
       "moods": {},
       "cast": [],
       "starts": [],
-      "lore": []
+      "lore": [],
+      "added": "2026-11-17",
+      "facets": [
+        "Fantasy",
+        "Supernatural",
+        "Political marriage",
+        "A little suffering builds character"
+      ]
     },
     {
       "id": "fourth-wing-let-canon-bleed",
@@ -708,7 +802,8 @@ window.JUNIPURRR_CONTENT = {
         "intensity": "tangled"
       },
       "artworkLayout": "poster",
-      "artworkRatio": "2 / 3"
+      "artworkRatio": "2 / 3",
+      "added": "2026-11-12"
     },
     {
       "id": "musutafu-heights",
@@ -755,7 +850,8 @@ window.JUNIPURRR_CONTENT = {
         "connection": "open",
         "intensity": "tangled"
       },
-      "shelf": "anime"
+      "shelf": "anime",
+      "added": "2026-11-12"
     },
     {
       "id": "naruto-timeline-breaker",
@@ -797,7 +893,8 @@ window.JUNIPURRR_CONTENT = {
         "connection": "open",
         "intensity": "tangled"
       },
-      "shelf": "anime"
+      "shelf": "anime",
+      "added": "2026-11-12"
     },
     {
       "id": "rhaevor-veyr",
@@ -850,7 +947,13 @@ window.JUNIPURRR_CONTENT = {
         "intensity": "tangled"
       },
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-11-12",
+      "facets": [
+        "Political marriage",
+        "Court intrigue"
+      ],
+      "flag": "Your husband comes with an entire realm and some unfinished business."
     },
     {
       "id": "caer-avar",
@@ -903,7 +1006,11 @@ window.JUNIPURRR_CONTENT = {
         "intensity": "tangled"
       },
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-11-12",
+      "facets": [
+        "Dragons"
+      ]
     },
     {
       "id": "valandir-merythil",
@@ -956,7 +1063,8 @@ window.JUNIPURRR_CONTENT = {
         "intensity": "tangled"
       },
       "artworkLayout": "poster",
-      "artworkRatio": "4 / 3"
+      "artworkRatio": "4 / 3",
+      "added": "2026-11-12"
     },
     {
       "id": "aevrys-vaesqir",
@@ -986,7 +1094,12 @@ window.JUNIPURRR_CONTENT = {
         "connection": "open",
         "intensity": "tangled"
       },
-      "artworkLayout": "poster"
+      "artworkLayout": "poster",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "facets": [
+        "Dragons"
+      ]
     },
     {
       "id": "nytheris-vaesqir",
@@ -1016,7 +1129,12 @@ window.JUNIPURRR_CONTENT = {
         "connection": "open",
         "intensity": "tangled"
       },
-      "artworkLayout": "poster"
+      "artworkLayout": "poster",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "facets": [
+        "Dragons"
+      ]
     },
     {
       "id": "the-gilded-household",
@@ -1068,7 +1186,13 @@ window.JUNIPURRR_CONTENT = {
         "setting": "fantasy",
         "connection": "open",
         "intensity": "tangled"
-      }
+      },
+      "added": "2026-11-12",
+      "facets": [
+        "Arranged marriage",
+        "I want to make questionable decisions"
+      ],
+      "flag": "Five consorts got here first. I’d start by learning the seating chart."
     },
     {
       "id": "zhaevran-rhaezoryn",
@@ -1153,7 +1277,8 @@ window.JUNIPURRR_CONTENT = {
         "setting": "fantasy",
         "connection": "open",
         "intensity": "tangled"
-      }
+      },
+      "added": "2026-11-10"
     },
     {
       "id": "zhaedrik-rhaezoryn",
@@ -1233,7 +1358,11 @@ window.JUNIPURRR_CONTENT = {
         "setting": "fantasy",
         "connection": "open",
         "intensity": "tangled"
-      }
+      },
+      "added": "2026-11-10",
+      "facets": [
+        "I want to make questionable decisions"
+      ]
     },
     {
       "id": "dead-kings",
@@ -1278,7 +1407,12 @@ window.JUNIPURRR_CONTENT = {
         "intensity": "tangled"
       },
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-10-27",
+      "updated": "2026-11-13",
+      "facets": [
+        "I want to make questionable decisions"
+      ]
     },
     {
       "id": "wolves-old-blood",
@@ -1315,7 +1449,12 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "The Wolves of the Old Blood",
       "coverNote": "Original world · Aristocratic Omegaverse",
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-11-13",
+      "facets": [
+        "Supernatural",
+        "Arranged marriage"
+      ]
     },
     {
       "id": "rhydan-dunmere",
@@ -1384,6 +1523,11 @@ window.JUNIPURRR_CONTENT = {
           "text": "The administrative seat of Keldrin March is a working fortified residence, where household life and the business of governing a northern territory meet.",
           "spoiler": false
         }
+      ],
+      "added": "2026-11-13",
+      "facets": [
+        "Supernatural",
+        "I want to make questionable decisions"
       ]
     },
     {
@@ -1419,7 +1563,11 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "The Affairs of Orchard House",
       "coverNote": "Original world · Regency ensemble romance",
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-11-13",
+      "facets": [
+        "Historical"
+      ]
     },
     {
       "id": "until-death-my-darling",
@@ -1454,7 +1602,8 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "Until Death, My Darling",
       "coverNote": "Hasekura Nagi · Kagemori, 1880s Japan",
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-11-13"
     },
     {
       "id": "kang-jae-min",
@@ -1490,7 +1639,12 @@ window.JUNIPURRR_CONTENT = {
       "coverTitle": "Kang Jae-min: No Labels, Apparently",
       "coverNote": "Original character · An undefined relationship",
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-11-13",
+      "facets": [
+        "I want to make questionable decisions"
+      ],
+      "flag": "Knows your coffee order. Suddenly illiterate when asked to define the relationship."
     },
     {
       "id": "elyndor-living-realm",
@@ -1529,7 +1683,8 @@ window.JUNIPURRR_CONTENT = {
       "coverNote": "Elyndor · A shared fantasy world",
       "websiteUrl": "https://s0ftreset.github.io/HouseOfNyxandJuni/#home",
       "websiteTitle": "Explore Elyndor",
-      "websiteDescription": "Visit the Elyndor website by HouseofNyx and Junipurrr for more of the realm and its stories."
+      "websiteDescription": "Visit the Elyndor website by HouseofNyx and Junipurrr for more of the realm and its stories.",
+      "added": "2026-11-13"
     },
     {
       "id": "back-stairs",
@@ -1580,7 +1735,12 @@ window.JUNIPURRR_CONTENT = {
       "statsNote": "",
       "websiteUrl": "",
       "websiteTitle": "",
-      "websiteDescription": ""
+      "websiteDescription": "",
+      "added": "2026-10-27",
+      "updated": "2026-11-13",
+      "facets": [
+        "Friends"
+      ]
     },
     {
       "id": "yours-privately",
@@ -1620,7 +1780,13 @@ window.JUNIPURRR_CONTENT = {
         "intensity": "devastating"
       },
       "artworkLayout": "poster",
-      "artworkRatio": "3 / 2"
+      "artworkRatio": "3 / 2",
+      "added": "2026-10-27",
+      "updated": "2026-11-13",
+      "facets": [
+        "Established"
+      ],
+      "flag": "If I have to sneak through one more hotel corridor…"
     },
     {
       "id": "restoration-season",
@@ -1653,7 +1819,12 @@ window.JUNIPURRR_CONTENT = {
         "setting": "fandom",
         "connection": "open",
         "intensity": "tangled"
-      }
+      },
+      "added": "2026-10-27",
+      "updated": "2026-11-09",
+      "facets": [
+        "Fantasy"
+      ]
     },
     {
       "id": "esme-morcant",
@@ -1698,7 +1869,9 @@ window.JUNIPURRR_CONTENT = {
         "setting": "modern",
         "connection": "established",
         "intensity": "devastating"
-      }
+      },
+      "added": "2026-10-27",
+      "updated": "2026-11-09"
     },
     {
       "id": "drazhen-velaskar",
@@ -1728,7 +1901,9 @@ window.JUNIPURRR_CONTENT = {
         "setting": "fantasy",
         "connection": "open",
         "intensity": "tangled"
-      }
+      },
+      "added": "2026-10-27",
+      "updated": "2026-11-09"
     },
     {
       "id": "his-mothers-perfect-bride",
@@ -1751,7 +1926,8 @@ window.JUNIPURRR_CONTENT = {
       "lore": [],
       "moods": {},
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-12-03"
     },
     {
       "id": "a-beautiful-betrayal",
@@ -1774,7 +1950,8 @@ window.JUNIPURRR_CONTENT = {
       "lore": [],
       "moods": {},
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-12-03"
     },
     {
       "id": "jimin-kang",
@@ -1797,7 +1974,8 @@ window.JUNIPURRR_CONTENT = {
       "lore": [],
       "moods": {},
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-12-03"
     },
     {
       "id": "norrskeld-twin-moon-bond",
@@ -1822,7 +2000,8 @@ window.JUNIPURRR_CONTENT = {
       "lore": [],
       "moods": {},
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-12-03"
     },
     {
       "id": "of-brine-and-blood",
@@ -1847,7 +2026,11 @@ window.JUNIPURRR_CONTENT = {
       "lore": [],
       "moods": {},
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-12-03",
+      "facets": [
+        "Court intrigue"
+      ]
     },
     {
       "id": "delete-our-messages",
@@ -1870,7 +2053,14 @@ window.JUNIPURRR_CONTENT = {
       "lore": [],
       "moods": {},
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-12-03",
+      "facets": [
+        "Modern",
+        "Secret relationship",
+        "I want to make questionable decisions"
+      ],
+      "flag": "I’d screenshot those before you delete them."
     },
     {
       "id": "dont-tell-your-brother",
@@ -1893,7 +2083,11 @@ window.JUNIPURRR_CONTENT = {
       "lore": [],
       "moods": {},
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-12-03",
+      "facets": [
+        "Modern"
+      ]
     },
     {
       "id": "a-marriage-most-unholy",
@@ -1918,7 +2112,13 @@ window.JUNIPURRR_CONTENT = {
       "lore": [],
       "moods": {},
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-12-03",
+      "facets": [
+        "Arranged marriage",
+        "Political marriage",
+        "I want to make questionable decisions"
+      ]
     },
     {
       "id": "ser-luthor-tyrell",
@@ -1943,7 +2143,12 @@ window.JUNIPURRR_CONTENT = {
       "lore": [],
       "moods": {},
       "artworkLayout": "poster",
-      "artworkRatio": "1 / 1"
+      "artworkRatio": "1 / 1",
+      "added": "2026-12-03",
+      "facets": [
+        "Fantasy",
+        "Court intrigue"
+      ]
     }
   ],
   "notes": [

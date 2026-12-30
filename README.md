@@ -6,7 +6,7 @@ A personal home for Junipurrr's DreamJourney AI worlds, bots, and works in progr
 
 ## Explore Juni’s study
 
-- The homepage has a handwritten note, a featured story, and entrances to the collection, worlds, and project desk.
+- The homepage features six recent additions and eight illustrated doors at `#library`. Browse the full catalog at `#collection` or open the world directory at `#worlds`.
 - Browse characters and scenarios separately, combine search and genre filters, or keep favorites on a saved shelf in your browser.
 - Each story has a shareable `#story/<id>` page for its premise, player role, complications, cast, optional opening previews, lore, and DJAI link.
 - Worlds have their own `#world/<id>` pages and atmospheres: lounge, manor, stage, desert, stairs, romance, society, or dragon.
@@ -80,6 +80,7 @@ With Node.js available, run `node --test tests/content.test.cjs` for content, re
 
 - `index.html` — page structure and editor.
 - `style.css` — responsive gothic theme.
+- `library.js` and `library.css` — shelf rules, sorting, filters, and the stained-glass Library.
 - `app.js` — routing, collection browsing, recommendations, Cricket, and browser-only editor.
 - `core.js` — shared content validation, backup migration, filtering, and matching rules.
 - `content.js` — published content.
@@ -94,7 +95,7 @@ Fonts use Google Fonts, with local system fallbacks. No analytics are included. 
 
 The Dragon Crown entries use Juni’s supplied Zhaevran portrait and approved Zhaedrik and Kharveth aerie artwork, optimized as WebP. Azheryth is a separate setting from Elyndor. The character buttons link directly to their published DJAI bots.
 
-No Saints Here is placed first in the collection and featured as Juni’s most-chatted scenario. Its 54k chat milestone is a manual snapshot supplied by Juni on November 11, 2026, not a live DJAI counter. Update the milestone and date in Creator desk → Stories. Cast biographies follow the supplied NSH lorebook; portraits are loaded from Juni’s FOXGLOVE website.
+No Saints Here is featured on the homepage and leads the recorded chat milestones. Its 54k chat milestone is a manual snapshot supplied by Juni on November 11, 2026, not a live DJAI counter. Update the milestone and date in Creator desk → Stories. Cast biographies follow the supplied NSH lorebook; portraits are loaded from Juni’s FOXGLOVE website.
 
 Supplied square posters use `artworkLayout: "poster"` to show the complete art without duplicate cover lettering. The desktop cursor uses a pink moon, changing to a heart on links and buttons; editable fields retain their text cursor. Hazelbrook is listed as a work in progress. The Gilded Household belongs to Elyndor (Junipurrr & HouseofNyx) and currently uses the labelled creator-profile fallback until its direct DJAI link is provided.
 
@@ -131,3 +132,12 @@ No existing bots have been reclassified. The new shelf starts empty until Juni s
 The homepage’s `#comfort` section features other creators’ bots separately from Juni’s own catalog. Add favorites in **Creator desk → Comfort corner**: a bot title, creator name, and original HTTPS bot link are required. A creator profile link, personal note, and cover artwork are optional. Creator names remain visible even without a profile link. Save the browser draft, then export and publish `content.js` as usual. Older backups gain an empty `comfort` list automatically.
 
 Juni supplies every recommendation and personal note. The first three picks are Euphoria by Stormblessed, Vaelric by HouseOfNyx, and Nerith Tristam by AmandaDigsOk. An empty-state note appears if the list is cleared.
+
+
+## Maintaining the Library
+
+In Creator desk → Stories, use the filter picker to add settings, relationships, tropes or emotional damage. The Library also reads tags and mood answers. Choices within a row are alternatives, and each additional row narrows the results. Search includes cast names and world titles. Use the favorites checkbox for Juni’s shelf and the red flag note for a personal aside.
+
+The added date controls Fresh off my desk. New entries default to the day they are created. Set the renovation date when you substantially revise an entry or replace its artwork. Existing dates reflect updates to this site. Chat sorting uses manually entered milestones such as 54k chats and skips unknown counts.
+
+Cricket’s pick rotates on Monday UTC. Hearts, layout preference and the last five public visits stay in the visitor’s browser. The Library includes a Clear history control. Anime and age-gated stories are excluded from the main catalog, recent visits, the weekly pick and the homepage release shelf.

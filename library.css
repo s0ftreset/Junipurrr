@@ -1,0 +1,128 @@
+/* The study and its eight stained-glass windows */
+#fresh {padding-top:44px}
+#library {padding:74px 0 35px}
+#fresh h2,#library h2,#collection h2,#worlds h2 {font:500 clamp(2.35rem,5vw,4.3rem)/1.06 var(--serif);margin:.2em 0 0}
+#library h2 span {color:var(--pink);font-size:.58em;vertical-align:middle}
+#library .section-heading,#fresh .section-heading {align-items:center}
+#doors {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.library-door {display:flex;align-items:center;flex-direction:column;position:relative;text-align:center;padding:10px 6px 22px;border:1px solid #765360;border-radius:50% 50% 4px 4px / 140px 140px 4px 4px;background:radial-gradient(ellipse at 50% 33%,#432535,transparent 68%),linear-gradient(#110d14,#241720);box-shadow:inset 0 0 0 5px #150e14,inset 0 0 0 6px #503543;transition:transform .24s,border-color .24s}
+.glass {display:block;width:92%;aspect-ratio:1;background:url('assets/stained-glass.webp') no-repeat;background-size:400% 200%;mix-blend-mode:screen;mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 100%);transition:filter .25s}
+.library-door strong {margin:-4px 0 6px;font:600 clamp(1.32rem,2.1vw,1.85rem)/1.05 var(--serif);text-wrap:balance}
+.library-door small,#weekly small {margin-top:auto;font:500 .65rem/1.4 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--pink)}
+.library-door:is(:hover,:focus-visible) {border-color:var(--pink);transform:translateY(-4px)}
+.library-door:is(:hover,:focus-visible) .glass {filter:brightness(1.32)}
+.library-notes,#weekly,#recent>div,.matches,.cast-links {display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap}
+.library-notes {padding:20px 0;margin-top:28px;border-block:1px solid var(--line);justify-content:space-between;color:var(--pink)}
+.library-notes a:hover,#shelves a:hover,.explore {color:#ffe1eb}
+#weekly {gap:12px;flex-wrap:nowrap}
+#weekly strong {display:block;color:var(--paper);font:500 1.4rem/1.2 var(--serif)}
+#recent {padding-top:26px}
+#recent h3 {font:500 1.7rem var(--serif);margin:0}
+#recent span,#facets p,#ranking,.matches {font-size:.82rem;color:var(--muted)}
+#recent-links {padding-top:8px}
+#worlds,#collection {padding-block:44px 70px}
+#worlds .section-heading,#collection .section-heading {margin:34px 0 26px}
+#shelves,.finding-tools,.layout,#active-filters {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#shelves {margin-bottom:20px}
+#shelves a,#facets button,#active-filters button,.finding-tools :is(button,select) {font:500 .83rem/1.3 var(--sans);border-radius:24px;border:1px solid #74505f;color:var(--paper);padding:10px 15px;background:var(--panel)}
+#shelves a[aria-current=page],#facets button[aria-pressed=true],.finding-tools button:is([aria-pressed=true],[aria-expanded=true]),#active-filters button {background:var(--pink);color:#231119;border-color:var(--pink)}
+#shelves a:hover,#facets button:hover,.finding-tools button:hover {border-color:#ffc8d6}
+.finding-tools {border-top:1px solid var(--line);padding:20px 0 10px}
+.finding-tools .search-wrap {flex:1 1 260px;min-width:0;min-height:44px}
+.finding-tools input {min-width:0;width:100%;font-size:1rem}
+.finding-tools select {max-width:100%;min-width:0}
+#facets {border:1px solid var(--line);padding:0 20px 16px;margin:10px 0;background:#20161d}
+#facets fieldset {border:0;padding:0;margin:12px 0;min-inline-size:0}
+#facets legend {font:600 1.35rem var(--serif);padding:0}
+#facets button {margin:6px 6px 0 0;white-space:normal}
+#active-filters:not(:empty) {padding-top:10px}
+.matches {justify-content:space-between;margin:8px 0 20px}
+#ranking {margin-bottom:22px}
+#world-grid.as-list {grid-template-columns:minmax(0,1fr);gap:12px}
+.world-card .world-open {height:100%;display:flex;flex-direction:column}
+.world-card .world-info {flex:1;display:flex;flex-direction:column;min-width:0;padding:16px}
+.world-card .world-heading h3 {font-size:1.45rem;text-wrap:balance;overflow-wrap:anywhere}
+.world-card .world-subtitle {font-size:.82rem;line-height:1.5}
+.world-card .world-tags {margin-bottom:15px}
+.world-card .world-tags span {font-size:.72rem;line-height:1.4}
+.world-card .explore {margin-top:auto;font-size:.82rem;color:var(--pink)}
+.world-card .story-popularity {margin-top:9px}
+.as-list .world-open {display:grid;grid-template-columns:145px 1fr;align-items:center;padding:12px 48px 12px 12px}
+.as-list .world-card .card-save {margin:0;top:15px;right:15px}
+.as-list .world-info {padding:4px 18px}
+.as-list .world-tags {margin:8px 0}
+.as-list .world-card .entry-kind {margin:0}
+.red-flag {border-left:2px solid var(--pink);padding:4px 16px;margin-top:24px;color:#eacdd9}
+.red-flag strong {font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.red-flag p {font:italic 500 1.3rem/1.3 var(--serif);margin:6px 0}
+.world-albums a {display:block;width:fit-content}
+.world-entrance[data-world] {padding-bottom:38px}
+.world-entrance[data-world] .world-landscape {background-position:50% 30%}
+[data-world=hemlock-ridge] {--accent:#dfad72;background:repeating-linear-gradient(0deg,#eabe7210 0 1px,transparent 1px 5px),#26190f}
+[data-world=hemlock-ridge] h1 {font-family:Georgia,serif;font-weight:bold;letter-spacing:-.035em}
+[data-world=elyndor] {--accent:#ebcb90;background:radial-gradient(ellipse at top,#594222,#211812 80%);outline:1px solid #96805b;outline-offset:-8px}
+[data-world=the-dragon-crown] {--accent:#e9c683;background:linear-gradient(115deg,#3b101c,#201017,#47131c);border-bottom:4px double #b78e5d}
+[data-world=the-dragon-crown] h1 {font-variant:small-caps}
+[data-world=no-saints-here] {--accent:#ff8392;background:#170f12;border-bottom:2px dashed #be7c84}
+[data-world=no-saints-here] h1 {transform:rotate(-2deg);font-style:italic}
+[data-world=dead-kings] {--accent:#efaf84;background:linear-gradient(#170d0b,#34221c);border-block:4px double #aa724d}
+[data-world=dead-kings] h1 {font-weight:bold;letter-spacing:.04em;text-transform:uppercase}
+[data-world] :is(h1,h3) {color:var(--accent,var(--paper))}
+@media(min-width:980px){
+ #world-grid:not(.as-list) {grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+ #fresh-grid {grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ #fresh-grid .world-heading h3 {font-size:1.18rem}
+ #fresh-grid .world-info {padding:12px}
+ #fresh-grid .world-tags,#fresh-grid .explore {display:none}
+}
+@media(max-width:979px){
+ #doors {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .glass {max-width:210px}
+ .library-door strong {font-size:1.55rem}
+ #fresh-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media(max-width:650px){
+ #doors,#fresh-grid,#world-grid:not(.as-list) {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
+ .library-door {border-radius:90px 90px 3px 3px;padding-bottom:16px}
+ .library-door strong {font-size:1.25rem;line-height:1.05}
+ .library-door small {font-size:.59rem;letter-spacing:.07em}
+ #fresh .section-heading,#library .section-heading,#collection .section-heading {align-items:flex-start;flex-direction:column;gap:15px}
+ #library {padding-top:48px}
+ #weekly {width:100%}
+ .library-notes {gap:16px 8px;font-size:.8rem}
+ .finding-tools .search-wrap {flex-basis:60%}
+ .finding-tools select {flex:1;width:135px}
+ #facets {padding:0 12px 10px}
+ #shelves a,.finding-tools :is(button,select),#facets button {padding:10px 12px;font-size:.78rem}
+ :is(#fresh-grid,#world-grid) .world-info {padding:12px 9px}
+ :is(#fresh-grid,#world-grid) .world-heading h3 {font-size:1.18rem}
+ :is(#fresh-grid,#world-grid) .world-subtitle {font-size:.75rem}
+ #fresh-grid .world-tags,#fresh-grid .explore {display:none}
+ .as-list .world-open {grid-template-columns:29% 1fr;padding:6px 4px 6px 8px;align-items:start}
+ .as-list .world-card .card-save {top:6px;right:6px}
+ .as-list .bot-frame {margin-top:8px}
+ .as-list .world-card .entry-kind {margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.glass,.library-door {transition:none}.library-door:hover{transform:none}}
+#library:focus,#collection:focus,#worlds:focus {outline:none}
+#doors {align-items:stretch;max-width:none;width:100%}
+#shelves {max-width:none;width:100%;justify-content:flex-start}
+#library .section-heading,#fresh .section-heading {margin-bottom:24px}
+.library-door small {text-wrap:balance}
+.shelf-actions {display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+@media(max-width:800px){
+ .finding-tools {display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .finding-tools select {width:100%;font-size:.84rem}
+ .finding-tools #refine {justify-self:stretch}
+ #collection .section-heading {flex-direction:column;align-items:start}
+}
+@media(max-width:375px){
+ :is(#fresh-grid,#world-grid:not(.as-list)) .world-heading h3 {font-size:1.04rem}
+ :is(#fresh-grid,#world-grid:not(.as-list)) .entry-kind {font-size:.56rem;letter-spacing:1px}
+ .library-door strong {font-size:1.1rem}
+ .library-door small {font-size:.55rem}
+}
+/* The title and atmosphere already appear directly beneath Atlas artwork. */
+[data-world] .world-cover.has-image > span {display:none}
+[data-world=elyndor].world-entrance .world-landscape {background-position:50% 22%}
+.world-entrance[data-world] .world-landscape.has-image:after {background:linear-gradient(0deg,#09080b55,transparent 45%)}

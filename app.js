@@ -2,7 +2,7 @@
  'use strict';
  const {$,$$}={ $:(s,r=document)=>r.querySelector(s), $$:(s,r=document)=>[...r.querySelectorAll(s)]};
  const C=window.JuniCore, published=C.normalize(window.JUNIPURRR_CONTENT);
- let content=C.clone(published),category='all',kind='all',savedOnly=false,studioType='home',editingId='',dirty=false,removed=null,isDraft=false;
+ let content=C.clone(published),studioType='home',editingId='',dirty=false,removed=null,isDraft=false;
  let adultConfirmed=false;
  try{adultConfirmed=sessionStorage.getItem('junipurrr-adult-confirmed')==='yes'}catch{}
  const publicContent=()=>C.publicContent(content);
@@ -22,7 +22,7 @@
  function worldLink(w){return '#world/'+encodeURIComponent(w.id)}
  function cover(item,extra=''){const theme=C.THEMES.includes(item.theme)?item.theme:'romance';const n=el('div',`world-cover cover-${theme} ${extra}`);n.setAttribute('aria-hidden','true');if(C.safeUrl(item.image,true)){n.classList.add('has-image');if(item.artworkLayout==='poster'){n.classList.add('poster-art');if(C.ARTWORK_RATIOS.includes(item.artworkRatio))n.style.aspectRatio=item.artworkRatio;}n.style.backgroundImage=`url(${JSON.stringify(C.safeUrl(item.image,true))})`}n.append(el('span','cover-sigil',theme==='manor'?'☾':'✧'),el('span','cover-title',item.coverTitle||item.title));if(item.coverNote||item.atmosphere)n.append(el('span','cover-note',item.coverNote||item.atmosphere));return n}
  function tags(items){const n=el('div','detail-tags');items.forEach(t=>n.append(el('span','',t)));return n}
- function save(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem(favoriteKey,JSON.stringify(saved))}catch{toast('Favorites are available for this visit; this browser could not store them.')}renderStories();if(location.hash==='#adult'&&adultConfirmed)renderAdult();if(location.hash==='#world/anime'){const folder=content.collections.find(w=>w.id==='anime');if(folder)renderAnime(folder)}$$('[data-save-id]').forEach(b=>{const on=saved.includes(b.dataset.saveId);b.textContent=on?'♥ Saved':'♡ Save story';b.setAttribute('aria-pressed',String(on))})}
+ function save(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem(favoriteKey,JSON.stringify(saved))}catch{toast('Favorites are available for this visit; this browser could not store them.')}syncSaved();$$('[data-save-id]').forEach(b=>{const on=saved.includes(b.dataset.saveId);b.textContent=on?'♥ Saved':'♡ Save story';b.setAttribute('aria-pressed',String(on))})}
  function popularity(s,compact=false){
   if(!s.highlight&&!s.chatMilestone)return null;
   const box=el('div','story-popularity'+(compact?' is-compact':''));
@@ -50,10 +50,143 @@
   }else fallback();
   return frame;
  }
- function card(s){const article=el('article','world-card');const a=link('',storyLink(s),'world-open');a.setAttribute('aria-label',`Explore ${s.title}`);a.append(framedCover(s));const info=el('div','world-info');const badge=popularity(s,true);if(badge)info.append(badge);const top=el('div','world-heading');top.append(el('h3','',s.title),el('span','','→'));info.append(el('span','entry-kind',kindName(s)),top,el('p','world-subtitle',s.subtitle),el('p','card-hook',s.description));const t=el('div','world-tags');s.tags.slice(0,3).forEach(x=>t.append(el('span','',x)));info.append(t);a.append(info);const b=button(saved.includes(s.id)?'♥':'♡','card-save',()=>save(s.id));b.setAttribute('aria-label',`${saved.includes(s.id)?'Unsave':'Save'} ${s.title}`);b.setAttribute('aria-pressed',String(saved.includes(s.id)));article.append(a,b);return article}
- function renderStories(){const list=C.mainStories(content).filter(s=>C.matches(s,{query:$('#collection-search').value,kind,category,saved:savedOnly?saved:null}));$('#world-grid').replaceChildren(...list.map(card));$('#result-count').textContent=`${list.length} ${list.length===1?'story':'stories'} ${savedOnly?'on your saved shelf':'to get attached to'}`;$('#empty-state').hidden=!!list.length;$('#empty-message').textContent=savedOnly?'No saved stories match. Tap a heart on a story to keep it on your shelf.':'Nothing. Try another word or clear your filters.';$('#saved-filter').textContent=`♡ Saved${C.mainStories(content).filter(s=>saved.includes(s.id)).length?' · '+C.mainStories(content).filter(s=>saved.includes(s.id)).length:''}`}
+ const L=window.JuniLibrary;
+
+ const shelfURL=key=>key==='all'?'#collection':'#collection/'+key;
+ const shelfLabels={all:'All stories',characters:'Characters',scenarios:'Scenarios',original:'Original',fandom:'Fandom',saved:'♡ Saved',picks:'Juni’s favorites',updated:'Renovated'};
+ const historyKey='junipurrr-recent-v1';
+ let shelf='all',filters=[],recent=[],layout='grid';
+ try{
+  const ids=JSON.parse(localStorage.getItem(historyKey)||'[]');
+  if(Array.isArray(ids))recent=ids.slice(0,5);
+  if(localStorage.getItem('junipurrr-layout')==='list')layout='list';
+ }catch{}
+ function updateRecent(id){
+  recent=id?[id,...recent.filter(x=>x!==id)].slice(0,5):[];
+  try{if(id)localStorage.setItem(historyKey,JSON.stringify(recent));else localStorage.removeItem(historyKey)}catch{}
+  showRecent();
+ }
+ function showRecent(){
+  const main=C.mainStories(content);
+  const stories=recent.map(id=>main.find(s=>s.id===id)).filter(Boolean);
+  $('#recent').hidden=!stories.length;
+  $('#recent-links').replaceChildren(...stories.map(s=>link(s.title,storyLink(s),'text-link')));
+ }
+ function renderLibrary(){
+  const main=C.mainStories(content);
+  const newest=L.select(main,content.collections).slice(0,6);
+  $('#fresh').hidden=!newest.length;
+  $('#fresh-grid').replaceChildren(...newest.map(card));
+  const count=key=>main.filter(s=>L.belongs(s,key,saved)).length;
+  const worlds=publicContent().collections.filter(w=>C.onMain(w)&&main.some(s=>s.worldId===w.id));
+  const doors=[
+   ['characters','Individual characters',count('characters')],
+   ['scenarios','Scenarios & ensembles',count('scenarios')],
+   ['worlds','Connected worlds',worlds.length,'The World Atlas','#worlds'],
+   ['fandom','Fandoms & AUs',count('fandom')],
+   ['anime','Anime stories',C.animeStories(content).length,'The Anime Cabinet','#world/anime'],
+   ['adult','After dark',null,'Under Lock & Key','#adult'],
+   ['gallery','Photo gallery',null,'The Camera Roll','#gallery'],
+   ['saved','Saved stories',count('saved')]
+  ];
+  $('#doors').replaceChildren(...doors.map(([key,label,n,title,url],i)=>{
+   const door=link('',url||shelfURL(key),'library-door');
+   const glass=el('span','glass');
+   glass.setAttribute('aria-hidden','true');
+   glass.style.backgroundPosition=(i%4*100/3)+'% '+(i>=4?100:0)+'%';
+   const small=el('small','',label+(n===null?'': ' · '+n)+(key==='adult'?' · 18+':''));
+   if(key==='saved')small.id='saved-count';
+   door.append(glass,el('strong','',title||L.shelves[key]),small);
+   return door;
+  }));
+  const pick=L.weekly(main);
+  $('#weekly').hidden=!pick;
+  if(pick){$('#weekly').href=storyLink(pick);$('#weekly strong').textContent=pick.title+' →'}
+  showRecent();
+ }
+ function setLayout(next){
+  layout=next;
+  $('#world-grid').classList.toggle('as-list',layout==='list');
+  $$('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(layout===b.dataset.layout)));
+ }
+ function resetFilters(){
+  filters=[];$('#collection-search').value='';$('#order').value=shelf==='updated'?'updated':'newest';
+ }
+ function renderStories(){
+  const query=$('#collection-search').value,sort=$('#order').value;
+  const main=C.mainStories(content);
+  const list=L.select(main,content.collections,{query,shelf,saved,filters,sort});
+  $('#collection-title').textContent=L.shelves[shelf];
+  $('#shelf-note').textContent=shelf==='saved'?'Saved in this browser':shelf==='updated'?'Revised entries & new artwork':shelf==='all'?'Different worlds. Same attachment issues.':'Filed under · '+shelfLabels[shelf];
+  $$('#shelves a').forEach(a=>a.setAttribute('aria-current',a.hash===shelfURL(shelf)?'page':'false'));
+  $$('#facets button').forEach(b=>b.setAttribute('aria-pressed',String(filters.includes(b.textContent))));
+  $('#active-filters').replaceChildren(...filters.map(f=>button(f+' ×','',()=>toggleFilter(f))));
+  $('#ranking').hidden=sort!=='chats';
+  $('#world-grid').replaceChildren(...list.map(card));
+  $('#result-count').textContent=list.length+(list.length===1?' story':' stories')+' to get attached to';
+  $('#empty-state').hidden=!!list.length;
+  $('#empty-message').textContent=shelf==='saved'?'No saved stories match. Tap a heart on a story to keep it here.':'Nothing. Try another word or clear your filters.';
+ }
+ function toggleFilter(name){
+  filters=filters.includes(name)?filters.filter(f=>f!==name):[...filters,name];
+  renderStories();
+ }
+ function setupLibrary(){
+  for(const [key,label] of Object.entries(shelfLabels))$('#shelves').append(link(label,shelfURL(key)));
+  for(const [label,choices] of Object.entries(L.groups)){
+   const group=el('fieldset');
+   group.append(el('legend','',label));
+   for(const choice of choices)group.append(button(choice,'',()=>toggleFilter(choice)));
+   $('#facets').append(group);
+  }
+  $('#refine').addEventListener('click',e=>{
+   const panel=$('#facets');panel.hidden=!panel.hidden;
+   e.currentTarget.setAttribute('aria-expanded',String(!panel.hidden));
+   e.currentTarget.textContent=panel.hidden?'Filters ＋':'Filters −';
+  });
+  $('#order').addEventListener('change',renderStories);
+  $('#clear-filters').addEventListener('click',()=>{resetFilters();renderStories()});
+  $('#clear-search').addEventListener('click',()=>{resetFilters();location.hash='collection';renderStories()});
+  $('#forget').addEventListener('click',()=>updateRecent());
+  $$('[data-layout]').forEach(b=>b.addEventListener('click',()=>{
+   setLayout(b.dataset.layout);
+   try{localStorage.setItem('junipurrr-layout',layout)}catch{}
+  }));
+  setLayout(layout);
+ }
+ function syncSaved(){
+  const on=s=>saved.includes(s);
+  $$('[data-heart]').forEach(b=>{
+   const active=on(b.dataset.heart);
+   b.textContent=active?'♥':'♡';
+   b.setAttribute('aria-pressed',String(active));
+   b.setAttribute('aria-label',(active?'Unsave ':'Save ')+b.dataset.title);
+  });
+  $('#saved-count').textContent='Saved stories · '+C.mainStories(content).filter(s=>on(s.id)).length;
+  if(shelf==='saved'&&!$('#collection').hidden)renderStories();
+ }
+ function card(s){
+  const article=el('article','world-card');
+  const a=link('',storyLink(s),'world-open');
+  a.setAttribute('aria-label','Explore '+s.title);
+  a.append(framedCover(s));
+  const info=el('div','world-info');
+  const [title,...rest]=s.title.split(' | ');
+  const top=el('div','world-heading');
+  top.append(el('h3','',title));
+  info.append(el('span','entry-kind',kindName(s)),top,el('p','world-subtitle',rest.join(' | ')||s.subtitle));
+  const badge=popularity(s,true);if(badge)info.append(badge);
+  const t=el('div','world-tags');
+  s.tags.slice(0,3).forEach(x=>t.append(el('span','',x)));
+  info.append(t,el('span','explore','Explore →'));a.append(info);
+  const active=saved.includes(s.id);
+  const b=button(active?'♥':'♡','card-save',()=>save(s.id));
+  b.dataset.heart=s.id;b.dataset.title=s.title;
+  b.setAttribute('aria-label',(active?'Unsave ':'Save ')+s.title);
+  b.setAttribute('aria-pressed',String(active));article.append(a,b);return article;
+ }
  function renderFeatured(){const s=C.mainStories(content).find(s=>s.id===content.home.featuredId);$('#featured').hidden=!s;if(!s)return;const a=link('',storyLink(s),'featured-art');a.append(cover(s));a.setAttribute('aria-label',`Explore featured story ${s.title}`);const n=el('div','featured-copy');const badge=popularity(s);if(badge)n.append(badge);n.append(el('p','eyebrow',kindName(s)+' · '+s.subtitle),el('h2','',s.title),el('p','',s.description));if(content.home.featuredNote)n.append(el('p','handwritten',content.home.featuredNote));n.append(link('Open this story →',storyLink(s),'button button-pink'));$('#featured-story').replaceChildren(a,n)}
- function renderCollections(){const cards=publicContent().collections.filter(w=>C.onMain(w)&&(w.id==='anime'||publicContent().worlds.some(s=>s.worldId===w.id))).map(w=>{const n=link('',worldLink(w),'collection-door theme-'+w.theme);n.append(cover(w),el('h3','',w.title),el('p','',w.subtitle));const count=(w.id==='anime'?C.animeStories(content):publicContent().worlds.filter(s=>s.worldId===w.id)).length;n.append(el('span','door-count',`${count} ${count===1?'story':'stories'} · ${w.id==='anime'?'Open folder':'Enter this world'} →`));return n});$('#collection-grid').replaceChildren(...cards);if(!cards.length)$('#collection-grid').append(el('p','','New worlds are taking shape at the desk.'))}
+ function renderCollections(){const cards=publicContent().collections.filter(w=>C.onMain(w)&&C.mainStories(content).some(s=>s.worldId===w.id)).map(w=>{const n=link('',worldLink(w),'collection-door theme-'+w.theme);n.dataset.world=w.id;n.append(cover(worldArt(w)),el('h3','',w.title),el('p','',w.subtitle));const count=C.mainStories(content).filter(s=>s.worldId===w.id).length;n.append(el('span','door-count',`${count} ${count===1?'story':'stories'} · Enter this world →`));return n});$('#collection-grid').replaceChildren(...cards);if(!cards.length)$('#collection-grid').append(el('p','','New worlds are taking shape at the desk.'))}
  function noteCard(n){const a=el('article','project-note');if(n.image)a.append(img(n.image,n.title,'project-image'));const top=el('div','note-top');top.append(el('h3','',n.title),el('span','status-pill',stageNames[n.status]||n.status||'Being written'));a.append(top);if(n.subtitle)a.append(el('p','note-subtitle',n.subtitle));a.append(el('p','note-body',n.description));const s=content.worlds.find(s=>s.id===n.storyId);if(s)a.append(link('Open the story →',storyLink(s),'text-link'));else if(C.safeUrl(n.url))a.append(link('Take a peek →',C.safeUrl(n.url),'text-link',true));return a}
  function renderNotes(){const notes=publicContent().notes.filter(n=>C.onMain(n)&&!content.worlds.some(s=>s.id===n.storyId&&!C.onMain(s)));const live=notes.filter(n=>n.status!=='Finished'),done=notes.filter(n=>n.status==='Finished');$('#desk-notes').replaceChildren(...live.map(noteCard));if(!live.length)$('#desk-notes').append(el('p','desk-empty','The desk is clear. Cricket is taking full credit.'));$('#released-notes').replaceChildren();if(done.length)$('#released-notes').append(el('h3','released-heading','Escaped the drafts'),...done.map(noteCard))}
  function renderComfort(){
@@ -90,11 +223,13 @@
   const frame=el('iframe','spotify-embed');frame.title='Spotify playlist — '+(home.spotifyTitle||'Juni’s soundtrack');frame.src=next;frame.width='100%';frame.height='352';frame.loading='lazy';frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;slot.append(frame);
  }
  function renderGraveyard(){$('#graveyard-list').replaceChildren(...content.graveyard.map(g=>{const n=el('article','gravestone');n.append(el('span','grave-cross','✝'),el('h3','',g.title),el('p','',g.cause),el('small','',g.verdict));return n}));if(!content.graveyard.length)$('#graveyard-list').append(el('p','','No new casualties. For now.'))}
- function render(){$('#juni-note').textContent=content.home.note;$('#about-text').textContent=content.about;$$('.profile-link').forEach(a=>a.href=C.safeUrl(content.profileUrl));$$('.fictionlab-link').forEach(a=>{const url=C.safeUrl(content.fictionLabUrl);a.hidden=!url;if(url)a.href=url;else a.removeAttribute('href')});renderStories();renderCollections();renderFeatured();renderNotes();renderComfort();window.JuniRequests.render(publicContent(),isDraft);renderMusic();renderGraveyard();$('#draft-banner').hidden=!isDraft;route(false)}
+ function render(){$('#juni-note').textContent=content.home.note;$('#about-text').textContent=content.about;$$('.profile-link').forEach(a=>a.href=C.safeUrl(content.profileUrl));$$('.fictionlab-link').forEach(a=>{const url=C.safeUrl(content.fictionLabUrl);a.hidden=!url;if(url)a.href=url;else a.removeAttribute('href')});renderLibrary();renderCollections();renderFeatured();renderNotes();renderComfort();window.JuniRequests.render(publicContent(),isDraft);renderMusic();renderGraveyard();$('#draft-banner').hidden=!isDraft;route(false)}
  function loreSection(items){if(!items?.length)return null;const section=el('section','lore-section');section.append(el('p','eyebrow','The fine print'),el('h2','','A little more lore'));items.forEach(x=>{const d=el('details','lore-note');d.append(el('summary','',(x.spoiler?'Spoiler · ':'')+x.title),el('p','',x.text));section.append(d)});return section}
  function launch(s){return link(s.url?'Open this bot on DJAI →':'Browse my DJAI profile →',C.safeUrl(s.url)||C.safeUrl(content.profileUrl),'button button-pink',true)}
  function share(s){const u=new URL(location.href);u.hash=storyLink(s);navigator.clipboard?.writeText(u.href).then(()=>toast('Story link copied ♡')).catch(()=>toast('Copy the address in your browser to share this story.'))||toast('Copy the address in your browser to share this story.')}
- function renderStory(s){const view=$('#detail-view');view.className='detail-view theme-'+(s.theme||'romance');const parent=content.collections.find(w=>w.id===s.worldId);const bread=el('nav','story-breadcrumb');bread.setAttribute('aria-label','Story breadcrumb');bread.append(link(C.isAdult(s,content)?'← Back to After dark':s.shelf==='anime'?'← Back to Anime':'← Back to Juni’s study',C.isAdult(s,content)?'#adult':s.shelf==='anime'?'#world/anime':'#collection','text-link'));if(parent)bread.append(link(parent.title+' →',worldLink(parent),'text-link'));const hero=el('header','story-hero');hero.append(cover(s,'story-poster'));const info=el('div','story-intro');const badge=popularity(s);if(badge)info.append(badge);info.append(el('p','eyebrow',kindName(s)+' · '+s.subtitle),el('h1','',s.title),el('p','story-premise',s.description),tags(s.tags));const actions=el('div','story-actions');const b=button(saved.includes(s.id)?'♥ Saved':'♡ Save story','button',()=>save(s.id));b.dataset.saveId=s.id;b.setAttribute('aria-pressed',String(saved.includes(s.id)));actions.append(launch(s));if(C.safeUrl(s.websiteUrl))actions.append(link('Visit their website ↗',C.safeUrl(s.websiteUrl),'button',true));if(content.gallery.some(p=>p.storyId===s.id))actions.append(link('View photo album →','#gallery/'+encodeURIComponent(s.id),'text-link'));actions.append(b,button('Copy story link','text-link',()=>share(s)));info.append(actions);if(!s.url)info.append(el('p','detail-footnote','This entry links to Juni’s creator profile; an individual bot link has not been added.'));hero.append(info);view.replaceChildren(bread,hero);
+ function renderStory(s){if(C.onMain(s)&&!C.isAdult(s,content))updateRecent(s.id);const view=$('#detail-view');view.className='detail-view theme-'+(s.theme||'romance');const parent=content.collections.find(w=>w.id===s.worldId);const bread=el('nav','story-breadcrumb');bread.setAttribute('aria-label','Story breadcrumb');bread.append(link(C.isAdult(s,content)?'← Back to After dark':s.shelf==='anime'?'← Back to Anime':'← '+L.shelves[shelf],C.isAdult(s,content)?'#adult':s.shelf==='anime'?'#world/anime':shelfURL(shelf),'text-link'));if(parent)bread.append(link(parent.title+' →',worldLink(parent),'text-link'));const hero=el('header','story-hero');hero.append(cover(s,'story-poster'));const info=el('div','story-intro');const badge=popularity(s);if(badge)info.append(badge);info.append(el('p','eyebrow',kindName(s)+' · '+s.subtitle),el('h1','',s.title),el('p','story-premise',s.description),tags(s.tags));
+ if(s.flag){const flag=el('aside','red-flag');flag.append(el('strong','','⚑ Relationship red flag index'),el('p','',s.flag));info.append(flag)}
+ const actions=el('div','story-actions');const b=button(saved.includes(s.id)?'♥ Saved':'♡ Save story','button',()=>save(s.id));b.dataset.saveId=s.id;b.setAttribute('aria-pressed',String(saved.includes(s.id)));actions.append(launch(s));if(C.safeUrl(s.websiteUrl))actions.append(link('Visit their website ↗',C.safeUrl(s.websiteUrl),'button',true));if(content.gallery.some(p=>p.storyId===s.id))actions.append(link('View photo album →','#gallery/'+encodeURIComponent(s.id),'text-link'));actions.append(b,button('Copy story link','text-link',()=>share(s)));info.append(actions);if(!s.url)info.append(el('p','detail-footnote','This entry links to Juni’s creator profile; an individual bot link has not been added.'));hero.append(info);view.replaceChildren(bread,hero);
  const body=el('div','story-body');const role=el('section','role-note');role.append(el('p','eyebrow','Your place in the story'),el('h2','',s.kind==='character'?'Where do we stand?':'Who can I be?'),el('p','',s.playerRole||'Check the bot’s opening on DJAI for its player setup. A fixed role has not been specified in this archive.'));body.append(role);
  if(s.complications.length){const c=el('section','complications');c.append(el('p','eyebrow','What could possibly go wrong?'),el('h2','','The complications'));const list=el('ul');s.complications.forEach(t=>list.append(el('li','',t)));c.append(list);body.append(c)}
  const companion=websiteSection(s);if(companion)body.append(companion);
@@ -109,9 +244,35 @@
   const body=el('section','story-body anime-folder');body.setAttribute('aria-label','Anime bots');const stories=C.animeStories(content);
   body.append(el('p','eyebrow',`${stories.length} stories · One very specific problem`));
   const grid=el('div','world-grid');grid.append(...stories.map(card));body.append(grid);
-  view.replaceChildren(link('← Back to Juni’s study','#collection','text-link world-return'),head,body);document.title='Anime · Junipurrr';
+  view.replaceChildren(link('← The Library','#library','text-link world-return'),head,body);document.title='Anime · Junipurrr';
  }
- function renderWorld(w){if(w.id==='anime'){renderAnime(w);return}const view=$('#detail-view');view.className='detail-view theme-'+w.theme;const bread=link(w.shelf==='anime'?'← Back to Anime':'← Back to Juni’s study',w.shelf==='anime'?'#world/anime':'#worlds','text-link world-return');const head=el('header','world-entrance');head.append(cover(w,'world-landscape'),el('p','eyebrow',w.atmosphere||'A world by Juni'),el('h1','',w.title),el('p','entrance-subtitle',w.subtitle),el('p','world-description',w.description));const body=el('div','story-body');const companion=websiteSection(w);if(companion)body.append(companion);const list=(C.isAdult(w,content)?content:publicContent()).worlds.filter(s=>s.worldId===w.id);const section=el('section');section.append(el('p','eyebrow','Find your way in'),el('h2','','Stories from this world'));const grid=el('div','world-grid');grid.append(...list.map(card));section.append(grid);if(!list.length)section.append(el('p','','A new story is taking shape. Visit the desk for updates.'));body.append(section);const lore=loreSection(w.lore);if(lore)body.append(lore);view.replaceChildren(bread,head,body);document.title=w.title+' · Junipurrr';}
+ function worldArt(w){
+  if(w.image)return w;
+  const options=C.mainStories(content).filter(s=>s.worldId===w.id&&s.image);
+  const art=options.find(s=>s.kind==='scenario')||options[0];
+  return art?{...w,image:art.image}:w;
+ }
+ function worldExtras(body,list){
+  const cast=el('section','world-cast'),links=el('div','cast-links');
+  const names=new Set();
+  for(const s of list){
+   const roster=s.cast.map(c=>c.name);
+   if(s.kind==='character')roster.unshift(s.title.split(' | ')[0]);
+   for(const name of roster){
+    if(names.has(name.toLowerCase()))continue;
+    names.add(name.toLowerCase());
+    links.append(link(name,storyLink(s),'text-link'));
+   }
+  }
+  if(names.size){cast.append(el('h2','','Who’s who'),links);body.append(cast)}
+  const albums=list.filter(s=>content.gallery.some(p=>p.storyId===s.id&&!C.isAdult(p,content)));
+  if(albums.length){
+   const section=el('section','world-albums');section.append(el('h2','','From the camera roll'));
+   for(const s of albums)section.append(link(s.title+' →','#gallery/'+encodeURIComponent(s.id),'text-link'));
+   body.append(section);
+  }
+ }
+ function renderWorld(w){if(w.id==='anime'){renderAnime(w);return}const view=$('#detail-view');view.className='detail-view theme-'+w.theme;const bread=link(w.shelf==='anime'?'← Back to Anime':'← The World Atlas',w.shelf==='anime'?'#world/anime':'#worlds','text-link world-return');const head=el('header','world-entrance');head.dataset.world=w.id;head.append(cover(worldArt(w),'world-landscape'),el('p','eyebrow',w.atmosphere||'A world by Juni'),el('h1','',w.title),el('p','entrance-subtitle',w.subtitle),el('p','world-description',w.description));const body=el('div','story-body');const companion=websiteSection(w);if(companion)body.append(companion);const list=(C.isAdult(w,content)?content:publicContent()).worlds.filter(s=>s.worldId===w.id);const section=el('section');section.append(el('p','eyebrow','Find your way in'),el('h2','','Stories from this world'));const grid=el('div','world-grid');grid.append(...list.map(card));section.append(grid);if(!list.length)section.append(el('p','','A new story is taking shape. Visit the desk for updates.'));body.append(section);worldExtras(body,list);const lore=loreSection(w.lore);if(lore)body.append(lore);view.replaceChildren(bread,head,body);document.title=w.title+' · Junipurrr';}
  function renderAdultGate(){
   const view=$('#detail-view');
   view.className='detail-view adult-view';
@@ -152,6 +313,22 @@
   const entry=(type==='world'?content.collections:content.worlds).find(x=>x.id===id);
   const isGallery=path==='gallery'||type==='gallery';
   const isAdultRoute=path==='adult'||!!(entry&&C.isAdult(entry,content));
+  const browsing=path==='collection'||path.startsWith('collection/');
+  const atlas=path==='worlds';
+  $('#collection').hidden=!browsing;$('#worlds').hidden=!atlas;
+  if(browsing||atlas){
+   const fromHome=!$('#home-view').hidden;
+   $('#home-view').hidden=true;detail.hidden=true;detail.replaceChildren();
+   if(browsing){
+    const key=path.split('/')[1];
+    const next=Object.hasOwn(L.shelves,key)?key:'all';
+    if(next!==shelf||fromHome){shelf=next;resetFilters()}
+    renderStories();
+   }
+   document.title=(atlas?'The World Atlas':L.shelves[shelf])+' · Junipurrr';
+   if(focus){window.scrollTo({top:0,left:0,behavior:'instant'});$(atlas?'#worlds':'#collection').focus({preventScroll:true})}
+   return;
+  }
   if(path==='adult'||isGallery||match){
    $('#home-view').hidden=true;detail.hidden=false;
    if(isAdultRoute&&!adultConfirmed)renderAdultGate();
@@ -178,7 +355,7 @@
  window.addEventListener('hashchange',()=>route());
  function randomStory(){const pool=C.mainStories(content);if(!pool.length){toast('Cricket is waiting for the first story.');return}const s=pool[Math.floor(Math.random()*pool.length)];$$('dialog[open]').forEach(d=>d.close());toast('Cricket chose '+s.title+'. He accepts no responsibility.');location.hash=storyLink(s)}
  $$('[data-random]').forEach(b=>b.addEventListener('click',randomStory));$$('[data-cricket]').forEach(b=>b.addEventListener('click',cricket));$('#collection-search').addEventListener('input',renderStories);
- $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderStories()}));$$('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;$$('[data-kind]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderStories()}));$('#saved-filter').addEventListener('click',e=>{savedOnly=!savedOnly;e.currentTarget.setAttribute('aria-pressed',String(savedOnly));renderStories()});$('#clear-search').addEventListener('click',()=>{kind=category='all';savedOnly=false;$('#collection-search').value='';$$('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind==='all')));$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));$('#saved-filter').setAttribute('aria-pressed','false');renderStories()});
+ setupLibrary();
  $$('dialog').forEach(d=>{$('.dialog-close',d).addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})});$('#open-graveyard').addEventListener('click',()=>$('#graveyard-dialog').showModal());$('#copy-discord').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(content.discord);$('#copy-status').textContent=content.discord+' copied ♡'}catch{$('#copy-status').textContent='Discord: '+content.discord}});
  function moodQuestions(){Object.entries(labels).forEach(([key,opts],i)=>{const field=el('fieldset','mood-question');field.append(el('legend','',`${i+1}. ${['What sounds good?','What kind of connection?','How much trouble?'][i]}`));const choices={any:'Leave it open',...opts};Object.entries(choices).forEach(([value,label])=>{const wrap=el('label','mood-choice'),input=el('input');input.type='radio';input.name=key;input.value=value;input.checked=value==='any';wrap.append(input,el('span','',label));field.append(wrap)});$('#mood-questions').append(field)})}
  moodQuestions();$('#open-mood').addEventListener('click',()=>$('#mood-dialog').showModal());$('#reset-mood').addEventListener('click',()=>{$('#mood-form').reset();$('#mood-results').replaceChildren()});$('#mood-form').addEventListener('submit',e=>{e.preventDefault();const choices=Object.fromEntries(new FormData(e.currentTarget));const result=C.recommend(C.mainStories(content),choices);const out=$('#mood-results');out.replaceChildren(el('h3','',result.results.length?(result.exact?'Your kind of trouble':'A few nearby temptations'):'No match on this shelf yet.'));out.append(el('p','',result.exact?'These stories match every preference you selected.':result.results.length?'These are partial matches. The matched preferences are listed below; try leaving an answer open for more options.':'Try leaving one answer open, or let Cricket choose.'));result.results.forEach(r=>{const n=link('',storyLink(r.story),'mood-result');n.append(el('strong','',r.story.title),el('span','',r.matched.length?'Matches: '+r.matched.map(k=>labels[k][choices[k]]).join(' · '):'An open invitation from the collection.'),el('p','',r.story.description));n.addEventListener('click',()=>$('#mood-dialog').close());out.append(n)});out.append(button('Let Cricket choose 🐾','text-link',randomStory))});
@@ -187,7 +364,7 @@
  const moodOptions=k=>[['','Not specified'],...Object.entries(labels[k])];
  const fields={
  home:[['note','A note from Juni','textarea'],['featuredId','Featured story','stories'],['featuredNote','Your note about this story','textarea'],['cricketMessages','Cricket’s messages (one per line)','lines'],['about','About you','textarea'],['profileUrl','DJAI creator profile','url'],['fictionLabUrl','FictionLab creator profile','url'],['discord','Discord handle','text'],['spotifyTitle','Spotify section title','text'],['spotifyNote','A note about the music','textarea'],['spotifyUrl','Spotify playlist link','url'],['requestStatus','Requests & notes inbox status','select',[['open','Open'],['selective','Selectively accepting'],['paused','Catching up']]],['requestEndpoint','Formspree submission endpoint (public form ID, never an API key)','url'],['requestFormUrl','Hosted private form link (Tally / Google Form instead)','url']],
- worlds:[['adult','18+ section (requires age confirmation)','checkbox'],['shelf','Display location','select',[['','Main collection'],['anime','Anime folder only']]],['title','Story title','text',true],['subtitle','Subtitle / fandom','text'],['description','The premise','textarea',true],['kind','Entry type','select',typeOptions],['category','Category','select',[['original','Original'],['fandom','Fandom AU'],['fantasy','Fantasy']]],['worldId','Belongs to a world','collections'],['image','Cover artwork','image'],['theme','Atmosphere','select',C.THEMES.map(t=>[t,t[0].toUpperCase()+t.slice(1)])],['coverTitle','Lettering on the cover','text'],['coverNote','Short cover note','text'],['url','Direct DJAI bot link','url'],['highlight','Story highlight','text'],['chatMilestone','Chat milestone (for example, 54k chats)','text'],['statsNote','When the chat count was updated','text'],['websiteUrl','Companion website link','url'],['websiteTitle','Companion website heading','text'],['websiteDescription','About the companion website','textarea'],['tags','Tags (separated by commas)','tags'],['playerRole','Your place in the story','textarea'],['complications','Complications (one per line)','lines'],['moodSetting','Mood picker: setting','select',moodOptions('setting')],['moodConnection','Mood picker: connection','select',moodOptions('connection')],['moodIntensity','Mood picker: intensity','select',moodOptions('intensity')]],
+ worlds:[['adult','18+ section (requires age confirmation)','checkbox'],['shelf','Display location','select',[['','Main collection'],['anime','Anime folder only']]],['title','Story title','text',true],['subtitle','Subtitle / fandom','text'],['description','The premise','textarea',true],['kind','Entry type','select',typeOptions],['category','Category','select',[['original','Original'],['fandom','Fandom AU'],['fantasy','Fantasy']]],['worldId','Belongs to a world','collections'],['image','Cover artwork','image'],['theme','Atmosphere','select',C.THEMES.map(t=>[t,t[0].toUpperCase()+t.slice(1)])],['coverTitle','Lettering on the cover','text'],['coverNote','Short cover note','text'],['url','Direct DJAI bot link','url'],['highlight','Story highlight','text'],['chatMilestone','Chat milestone (for example, 54k chats)','text'],['statsNote','When the chat count was updated','text'],['websiteUrl','Companion website link','url'],['websiteTitle','Companion website heading','text'],['websiteDescription','About the companion website','textarea'],['tags','Tags (separated by commas)','tags'],['facets','Library filters (comma separated)','tags'],['pick','Juni’s favorites','checkbox'],['flag','Relationship red flag note','text'],['added','Added to library','date'],['updated','Last renovation (optional)','date'],['playerRole','Your place in the story','textarea'],['complications','Complications (one per line)','lines'],['moodSetting','Mood picker: setting','select',moodOptions('setting')],['moodConnection','Mood picker: connection','select',moodOptions('connection')],['moodIntensity','Mood picker: intensity','select',moodOptions('intensity')]],
  collections:[['adult','18+ world (includes all its stories)','checkbox'],['shelf','Display location','select',[['','Main world directory'],['anime','Anime folder only']]],['folderUrl','DJAI folder link (Anime folder)','url'],['title','World title','text',true],['websiteUrl','Companion website link','url'],['websiteTitle','Companion website heading','text'],['websiteDescription','About the companion website','textarea'],['subtitle','Subtitle','text'],['description','About this world','textarea',true],['atmosphere','A line to set the scene','text'],['image','World artwork','image'],['theme','Atmosphere','select',C.THEMES.map(t=>[t,t[0].toUpperCase()+t.slice(1)])]],
  gallery:[['title','Photo title','text',true],['storyId','Character / scenario album (optional)','stories'],['image','Photo file or image URL','image',true],['alt','Describe the image (for screen readers)','textarea',true],['caption','Caption / scene note','textarea']],
  comfort:[['title','Bot title','text',true],['creator','Creator name / handle','text',true],['url','Original bot link','url',true],['creatorUrl','Creator profile link','url'],['note','Your note about this favorite','textarea'],['image','Cover artwork (optional)','image']],
@@ -195,7 +372,22 @@
  graveyard:[['title','The dearly rejected name','text',true],['cause','Cause of rejection','textarea',true],['verdict','Final verdict','textarea',true]]
  };
  const repeaterDefs={cast:{title:'Cast',add:'Add a character',fields:[['name','Name'],['role','Role / short introduction','textarea'],['image','Portrait','image']]},starts:{title:'Opening previews',add:'Add an opening',fields:[['title','Opening title'],['text','Spoiler-free preview','textarea'],['url','Direct opening link (optional)','url']]},lore:{title:'Lore notes',add:'Add a lore note',fields:[['title','Title'],['text','Lore','textarea'],['spoiler','Hide behind a spoiler label','checkbox']]}};
- function control(def,value,container){const [name,title,type='text',extra]=def;const wrap=el('label','editor-label');wrap.append(el('span','',title));let input;if(['select','stories','collections'].includes(type)){input=el('select');let options=type==='select'?extra:[['','None'],...content[type==='stories'?'worlds':'collections'].filter(s=>adultConfirmed||!C.isAdult(s,content)).map(s=>[s.id,s.title])];if(value&&!options.some(o=>o[0]===value))options=[...options,[value,value+' (unlisted)']];options.forEach(([v,t])=>{const o=el('option','',t);o.value=v;input.append(o)})}else if(['textarea','lines'].includes(type)){input=el('textarea');input.rows=3;input.maxLength=10000}else{input=el('input');input.type=type==='checkbox'?'checkbox':type==='url'?'url':'text';input.maxLength=type==='image'||type==='url'?2000:200}input.name=name;if(type==='checkbox')input.checked=!!value;else input.value=Array.isArray(value)?value.join(type==='tags'?', ':'\n'):value??'';if(extra===true)input.required=true;if(type==='image')input.placeholder='assets/your-art.webp or an https:// image URL';if(type==='url')input.placeholder='https://…';wrap.append(input);container.append(wrap);return input}
+ function control(def,value,container){const [name,title,type='text',extra]=def;const wrap=el('label','editor-label');wrap.append(el('span','',title));let input;if(['select','stories','collections'].includes(type)){input=el('select');let options=type==='select'?extra:[['','None'],...content[type==='stories'?'worlds':'collections'].filter(s=>adultConfirmed||!C.isAdult(s,content)).map(s=>[s.id,s.title])];if(value&&!options.some(o=>o[0]===value))options=[...options,[value,value+' (unlisted)']];options.forEach(([v,t])=>{const o=el('option','',t);o.value=v;input.append(o)})}else if(['textarea','lines'].includes(type)){input=el('textarea');input.rows=3;input.maxLength=10000}else{input=el('input');input.type=type==='checkbox'?'checkbox':type==='url'?'url':type==='date'?'date':'text';input.maxLength=type==='tags'?1000:type==='image'||type==='url'?2000:200}input.name=name;if(type==='checkbox')input.checked=!!value;else input.value=Array.isArray(value)?value.join(type==='tags'?', ':'\n'):value??'';if(extra===true)input.required=true;if(type==='image')input.placeholder='assets/your-art.webp or an https:// image URL';if(type==='url')input.placeholder='https://…';wrap.append(input);
+ if(name==='facets'){
+  const chooser=el('select');chooser.setAttribute('aria-label','Add a library filter');
+  chooser.append(el('option','','Choose a filter to add…'));
+  Object.entries(L.groups).forEach(([label,choices])=>{
+   const g=el('optgroup');g.label=label;
+   choices.forEach(x=>g.append(el('option','',x)));chooser.append(g);
+  });
+  chooser.addEventListener('change',()=>{
+   if(!chooser.selectedIndex)return;
+   let chosen=input.value.split(',').map(x=>x.trim()).filter(Boolean);
+   if(L.damage.includes(chooser.value))chosen=chosen.filter(f=>!L.damage.includes(f));
+   input.value=[...new Set([...chosen,chooser.value])].join(', ');chooser.selectedIndex=0;
+  });wrap.append(chooser);
+ }
+ container.append(wrap);return input}
  function addRepeaterRow(key,data={}){const group=$(`[data-repeater="${key}"]`),row=el('fieldset','repeat-row');row.dataset.row=key;const def=repeaterDefs[key];row.append(el('legend','',key==='cast'?'Character':key==='starts'?'Opening':'Lore note'));def.fields.forEach(d=>control(d,data[d[0]],row));row.append(button('Remove this '+(key==='cast'?'character':key==='starts'?'opening':'note'),'text-link remove-repeat',()=>{row.remove();dirty=true}));group.append(row)}
  function repeaters(item){const keys=studioType==='worlds'?['cast','starts','lore']:studioType==='collections'?['lore']:[];keys.forEach(key=>{const area=el('section','editor-repeater');area.append(el('h3','',repeaterDefs[key].title));const group=el('div');group.dataset.repeater=key;area.append(group,button(repeaterDefs[key].add,'button',()=>{addRepeaterRow(key);dirty=true}));$('#studio-fields').append(area);(item[key]||[]).forEach(row=>addRepeaterRow(key,row))})}
  function askDiscard(){return !dirty||window.confirm('Leave these unsaved form edits? Your last saved browser draft will stay intact.')}
@@ -206,7 +398,7 @@
  form.addEventListener('input',()=>{dirty=true});form.addEventListener('change',()=>{dirty=true});form.addEventListener('submit',e=>{e.preventDefault();const candidate=C.clone(content);const current=studioType==='home'?{...candidate.home}:candidate[studioType].find(x=>x.id===editingId)||{};const item={...current};for(const [name,,type] of fields[studioType]){const field=$(`[name="${name}"]`,form);const value=field.value.trim();item[name]=type==='checkbox'?field.checked:type==='tags'?value.split(',').map(s=>s.trim()).filter(Boolean):type==='lines'?value.split('\n').map(s=>s.trim()).filter(Boolean):value;if((type==='url'&&value&&!C.safeUrl(value))||(type==='image'&&value&&!C.safeUrl(value,true))){status.textContent='Use an https:// link, or an assets/ filename for artwork.';field.focus();return}}
  if(studioType==='home'&&item.requestEndpoint&&!C.requestEndpoint(item.requestEndpoint)){status.textContent='Use your Formspree submission URL: https://formspree.io/f/FORM_ID (not an API key).';$('[name="requestEndpoint"]',form).focus();return}
  if(studioType==='home'&&item.spotifyUrl){const playlist=C.spotifyPlaylist(item.spotifyUrl);if(!playlist){status.textContent='Paste a Spotify playlist link: https://open.spotify.com/playlist/…';$('[name="spotifyUrl"]',form).focus();return}item.spotifyUrl=playlist.url}
- if(studioType==='home'){['about','profileUrl','fictionLabUrl','discord'].forEach(k=>{candidate[k]=item[k];delete item[k]});candidate.home=item}else{item.id=editingId||`entry-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;if(studioType==='worlds'){item.moods={setting:item.moodSetting,connection:item.moodConnection,intensity:item.moodIntensity};delete item.moodSetting;delete item.moodConnection;delete item.moodIntensity;item.cast=collectRepeater('cast');item.starts=collectRepeater('starts');item.lore=collectRepeater('lore')}if(studioType==='collections')item.lore=collectRepeater('lore');const index=candidate[studioType].findIndex(x=>x.id===item.id);if(index<0)candidate[studioType].push(item);else candidate[studioType][index]=item}
+ if(studioType==='home'){['about','profileUrl','fictionLabUrl','discord'].forEach(k=>{candidate[k]=item[k];delete item[k]});candidate.home=item}else{item.id=editingId||`entry-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;if(studioType==='worlds'){if(!editingId&&!item.added)item.added=new Date().toISOString().slice(0,10);item.moods={setting:item.moodSetting,connection:item.moodConnection,intensity:item.moodIntensity};delete item.moodSetting;delete item.moodConnection;delete item.moodIntensity;item.cast=collectRepeater('cast');item.starts=collectRepeater('starts');item.lore=collectRepeater('lore')}if(studioType==='collections')item.lore=collectRepeater('lore');const index=candidate[studioType].findIndex(x=>x.id===item.id);if(index<0)candidate[studioType].push(item);else candidate[studioType][index]=item}
  if(!C.valid(candidate)){status.textContent='Check the required fields and links. Keep titles under 100 characters and check that the artwork path and album are valid.';return}content=C.normalize(candidate);dirty=false;saveDraft();fillForm(studioType==='home'?undefined:item)});
  let studioOpened=false;
  function loadDraft(){try{const raw=localStorage.getItem(storageKey);if(raw){content=C.normalize(JSON.parse(raw));isDraft=true;render();status.textContent='Loaded your saved browser draft.'}else status.textContent='No saved draft in this browser yet.'}catch{status.textContent='The saved draft could not be read. Published content is still available.'}fillForm()}

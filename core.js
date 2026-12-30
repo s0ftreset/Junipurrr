@@ -50,7 +50,10 @@
    if(v[key]===undefined&&['collections','graveyard','gallery','comfort'].includes(key))continue;
    const ids=new Set();if(!rows(v[key],o=>{if(!o||!text(o.id,100)||!o.id||!text(o.title,100)||!o.title.trim()||ids.has(o.id))return false;if(o.shelf!==undefined&&!['','anime'].includes(o.shelf))return false;if(o.adult!==undefined&&typeof o.adult!=='boolean')return false;ids.add(o.id);return true},key==='gallery'?Infinity:200))return false;
   }
-  for(const s of v.worlds){if(s.artworkRatio!==undefined&&!ARTWORK_RATIOS.includes(s.artworkRatio))return false;if(s.artworkLayout!==undefined&&!['','poster'].includes(s.artworkLayout))return false;if(!website(s)||!optional(s,'highlight',100)||!optional(s,'chatMilestone',50)||!optional(s,'statsNote',200))return false;if(!text(s.description)||!['original','fandom','fantasy'].includes(s.category)||!optional(s,'subtitle',200)||!optional(s,'playerRole')||!optional(s,'worldId',100)||!optional(s,'coverTitle',100)||!optional(s,'coverNote',300))return false;
+  for(const s of v.worlds){
+   if(s.facets!==undefined&&!rows(s.facets,t=>text(t,100),40)||!optional(s,'flag',300)||s.pick!==undefined&&typeof s.pick!=='boolean')return false;
+   for(const date of [s.added,s.updated])if(date!==undefined&&date!==''&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date))return false;
+   if(s.artworkRatio!==undefined&&!ARTWORK_RATIOS.includes(s.artworkRatio))return false;if(s.artworkLayout!==undefined&&!['','poster'].includes(s.artworkLayout))return false;if(!website(s)||!optional(s,'highlight',100)||!optional(s,'chatMilestone',50)||!optional(s,'statsNote',200))return false;if(!text(s.description)||!['original','fandom','fantasy'].includes(s.category)||!optional(s,'subtitle',200)||!optional(s,'playerRole')||!optional(s,'worldId',100)||!optional(s,'coverTitle',100)||!optional(s,'coverNote',300))return false;
    if(s.url&&!safeUrl(s.url)||s.image&&!safeUrl(s.image,true)||s.kind&&!['character','scenario'].includes(s.kind)||s.theme&&!THEMES.includes(s.theme))return false;
    if(s.tags!==undefined&&!rows(s.tags,t=>text(t,100),30)||s.complications!==undefined&&!rows(s.complications,t=>text(t,1000),30))return false;
    if(s.cast!==undefined&&!rows(s.cast,c=>c&&text(c.name,100)&&text(c.role,2000)&&(!c.image||safeUrl(c.image,true)),50))return false;
